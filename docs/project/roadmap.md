@@ -62,8 +62,6 @@ Each row is a milestone of the core, which stays open until all of its work is d
 | OpenRoIS, so that one application can drive many robots                  | [Milestone 7](https://github.com/openrosde/openrosde/milestone/7) | [#26](https://github.com/openrosde/openrosde/issues/26)                                                                                                                                                                                                                                                                                              | <span className="status-pill status-pill--progress">In review</span> |
 | A reliable CI and distribution                                           | [Milestone 8](https://github.com/openrosde/openrosde/milestone/8) | [#12](https://github.com/openrosde/openrosde/issues/12), [#13](https://github.com/openrosde/openrosde/issues/13), [#16](https://github.com/openrosde/openrosde/issues/16), [#27](https://github.com/openrosde/openrosde/issues/27), [#28](https://github.com/openrosde/openrosde/issues/28), [#30](https://github.com/openrosde/openrosde/issues/30) | <span className="status-pill status-pill--planned">Planned</span>    |
 
-`RUN-TERMINATOR-TERMINAL.bash` and `terminator/` are deprecated since 3.0.0 in favor of `RUN-TMUX-SESSION.bash` and `tmux/`.
-
 ## 🔭 Follow the Work {/* #follow-the-work */}
 
 The plans live on GitHub, and [Contributing](contributing.md) describes how to take part:

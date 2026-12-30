@@ -70,3 +70,10 @@
   --ifm-background-surface-color: #101226;
   --ifm-navbar-background-color: rgba(11, 12, 26, 0.85);
 }
+
+/* Silhouettes of the robots and devices in the tables of the documentation */
+.markdown td img[src*='/img/robots/'] {
+  display: block;
+  min-width: 72px;
+  margin: 0 auto;
+}

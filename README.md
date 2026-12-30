@@ -27,6 +27,9 @@ npm start          # development server with live reload on http://localhost:300
 npm run build      # production build into build/, fails on broken links and anchors
 npm run serve      # serve the production build locally
 npm run typecheck  # type-check the configuration and the pages
+npm run copy-guides  # copy the guides of the core from ../openrosde into docs/
+npm run copy-silhouettes  # copy the silhouettes of the robots from ../.github into static/img/robots/
+npm run render-videos  # render the animations of the front page from video/ into static/video/
 ```
 
 ## 📁 Structure
@@ -39,7 +42,11 @@ npm run typecheck  # type-check the configuration and the pages
 | `src/css/custom.css`                | Palette of OpenRoSDE, taken from its logo                                                      |
 | `docs/`                             | Documentation, organized as Getting Started, Guides, Reference, and Project                    |
 | `sidebars.ts`                       | Documentation navigation                                                                       |
+| `scripts/copy-core-guides.mjs`      | Copy of the guides, tables, and diagram of the core into `docs/`, run by `npm run copy-guides` |
 | `static/img/`                       | Logo, the logo of OpenRoIS for the links to it, favicons, and social card                      |
+| `static/img/robots/`                | Silhouettes of the robots and devices, copied by `npm run copy-silhouettes`                    |
+| `video/`                            | Source of the animations of the front page, drawn from the silhouettes                         |
+| `static/video/`                     | Animations and their posters, rendered by `npm run render-videos`                              |
 | `static/CNAME`                      | Custom domain of GitHub Pages                                                                  |
 | `docusaurus.config.ts`              | Site configuration                                                                             |
 | `.github/workflows/`                | `deploy.yml` builds and deploys `main`, and `test-deploy.yml` builds every pull request        |
@@ -54,6 +61,8 @@ The settings of the repository must select GitHub Actions as the source of GitHu
 ## ✍️ Writing Guidelines
 
 - Keep each page faithful to the document of the core it comes from, as the Directory Structure page lists, and change the document of the core first, so that the site and the core never contradict each other.
+- Copy the guides with `npm run copy-guides` from a checkout of the core on the version to publish, and never edit a copied page by hand, apart from its front matter.
+- Check the pages that describe the core in words of their own after a copy, such as the Introduction, the Quick Start, Platforms & Devices, and the homepage.
 - Mark anything not yet implemented as in progress or planned, and never describe a feature the core does not have.
 - Write one sentence per line, so that every change reads as a clean diff.
 - Use "OpenRoSDE" for the project and "Apache-2.0" for the license.
@@ -61,6 +70,8 @@ The settings of the repository must select GitHub Actions as the source of GitHu
 - Avoid em dashes, en dashes, and semicolons in prose.
 - Use Docusaurus admonitions such as `:::note` in `docs/`, since a GitHub alert such as `> [!NOTE]` shows as a plain quote on the site.
 - Keep `static/img/logo.svg` a copy of `profile/assets/openrosde-logo.svg` of [https://github.com/openrosde/.github](https://github.com/openrosde/.github), which holds the source of the logo.
+- Copy the silhouettes of the robots and devices with `npm run copy-silhouettes` from a checkout of the same repository, which holds their source and says how to draw a new one.
+- Render the animations again with `npm run render-videos` after a change of a silhouette, a command, a layout, or the dashboard that they show, since they must match the core as much as the text does.
 - Keep `static/img/openrois-logo.svg` a copy of `static/img/logo.svg` of [https://github.com/openrois/openrois-docs](https://github.com/openrois/openrois-docs).
 - Change `src/css/sibling.css` and `src/theme/Footer/Layout/index.tsx` in the same way in [https://github.com/openrois/openrois-docs](https://github.com/openrois/openrois-docs), which shares them word for word.
 

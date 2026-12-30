@@ -31,7 +31,7 @@ flowchart TD
     end
 
     subgraph images["Docker images (Layer 1 → Layer 2 → Layer 3)"]
-        base["'openrosde-base'<br/>(L1: Ubuntu 20.04, ROS Noetic,<br/>Gazebo, FlexBE, etc.)"]
+        base["'openrosde-base-ros1'<br/>(L1: Ubuntu 20.04, ROS Noetic,<br/>Gazebo, FlexBE, etc.)"]
         platform["'#lt;platform#gt;-devel'<br/>(L2: one per platform, built from<br/>the folder that holds the platform)"]
         base --> platform
         user["'user-devel'<br/>(L3: user overlay)"]
@@ -40,7 +40,7 @@ flowchart TD
 
     subgraph container["Docker container"]
         shared["'openrosde_catkin_ws'<br/>(shared packages)"]
-        platws["'#lt;platform#gt;_catkin_ws'<br/>(platform packages)"]
+        platws["'#lt;robot#gt;_catkin_ws'<br/>(platform packages)"]
         userws["'user_catkin_ws'<br/>(user overlay packages)"]
         rosenv["ROS environment<br/>(Gazebo, RViz, FlexBE, etc.)"]
         shared --> rosenv
@@ -56,7 +56,7 @@ flowchart TD
 The scripts of the Ubuntu development machine build or pull a stack of Docker images, and the platform that `OPENROSDE_ROBOT_PLATFORM` selects decides which image the container runs.
 The Docker image stack has three layers:
 
-- **Layer 1** (`openrosde-base`) provides the shared ROS, Gazebo, and FlexBE toolchain.
+- **Layer 1** (`openrosde-base-ros1`) provides the shared ROS, Gazebo, and FlexBE toolchain.
 - **Layer 2** (`<platform>-devel`) adds the robot-specific packages selected by `OPENROSDE_ROBOT_PLATFORM`, from the repository of the platform cloned into `extensions/`.
 - **Layer 3** (`user-devel`) is the [user overlay](guides/user-overlay.md), where you add your own packages and customizations without touching the platform images.
 
@@ -66,13 +66,14 @@ Extensions cloned into `extensions/` can add their own layers between Layers 2 a
 ## 🤖 Supported Robot Platforms
 
 Each canonical platform lives in a repository of its own, which OpenRoSDE finds by name once it is cloned into `extensions/`.
-Every platform runs ROS 1 Noetic, apart from `turtlebot3-ros2`, which runs ROS 2 Lyrical beside it, in simulation alone so far and never on a real robot.
+A platform that ends with `-ros1` runs ROS 1 Noetic, and one that ends with `-ros2` runs ROS 2 Lyrical, in simulation alone so far and never on a real robot.
 [Platforms & Devices](platforms.md) lists the robots and the devices with their repositories.
 
 ## 🧭 Where to Go Next
 
 - **Try it:** the [Quick Start](getting-started/quick-start.md) sets up an Ubuntu development machine and opens a first session on a robot platform.
 - **Set it up in detail:** the [Basic Usage](getting-started/basic-usage.md) guide covers the prerequisites, the installation, the build, and the run.
+- **Drive it from a program:** the [Command Line](guides/command-line.md) guide describes the `openrosde` command, with answers in JSON, and the [MCP Server](guides/mcp-server.md) guide lets an AI agent observe a robot and drive a simulation.
 - **Customize it:** add your own packages with the [User Overlay](guides/user-overlay.md), or a platform or a device with [Extensions](guides/extensions.md).
 - **Contribute:** read [Contributing](project/contributing.md), which also describes how to add support for a new robot platform.
 - **Cite it:** use the references of [Citing OpenRoSDE](project/citing.md) if OpenRoSDE supports your research.

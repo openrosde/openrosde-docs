@@ -84,7 +84,7 @@ Another section of this file can add to these rules or name an exception, and th
 ## Content Rules
 
 - Follow the Writing Guidelines of `README.md`.
-- Change a guide in the core first, in the document that the Directory Structure page maps to it, then carry the change here.
+- Change a guide in the core first, in the document that the Directory Structure page maps to it, then copy it here with `npm run copy-guides`.
 - Leave the Shared Workflow of `docs/project/contributing.md` to `scripts/copy-shared-rules.bash` of the core, which writes it between the MDX comments `{/* shared-workflow:start */}` and `{/* shared-workflow:end */}`, since the site reads no HTML comment.
 - Change `src/css/sibling.css` and `src/theme/Footer/Layout/index.tsx` only together with the same files of https://github.com/openrois/openrois-docs, which another maintainer looks after, so ask first.
 - Never edit `build/` or `.docusaurus/`, which the build writes.

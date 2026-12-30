@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none" role="img" aria-label="Silhouette of the Intel RealSense">
+  <defs>
+    <linearGradient id="realsense-back" x1="-96" y1="-48" x2="352" y2="304" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#D9D9D9"/>
+      <stop offset="0.5" stop-color="#5E5FC2"/>
+      <stop offset="1" stop-color="#D9D9D9"/>
+    </linearGradient>
+    <linearGradient id="realsense-front" x1="16" y1="16" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#729FFF"/>
+      <stop offset="0.5" stop-color="#5E5FC2"/>
+      <stop offset="1" stop-color="#729FFF"/>
+    </linearGradient>
+    <linearGradient id="realsense-over" x1="16" y1="16" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0.1" stop-color="#99C5FF"/>
+      <stop offset="0.5" stop-color="#8092F0"/>
+      <stop offset="0.9" stop-color="#99C5FF"/>
+    </linearGradient>
+  </defs>
+  <path d="M128 150 L86 224" fill="none" stroke="url(#realsense-back)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M128 150 L170 224" fill="none" stroke="url(#realsense-back)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M128 150 L128 226" fill="none" stroke="url(#realsense-front)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="114" y="124" width="28" height="30" rx="8" fill="url(#realsense-front)"/>
+  <rect x="20" y="62" width="216" height="70" rx="35" fill="url(#realsense-front)"/>
+  <rect x="30" y="72" width="196" height="50" rx="25" fill="url(#realsense-over)"/>
+  <circle cx="60" cy="97" r="16" fill="#2B2C6B"/>
+  <circle cx="106" cy="97" r="10" fill="#2B2C6B"/>
+  <circle cx="148" cy="97" r="16" fill="#2B2C6B"/>
+  <circle cx="194" cy="97" r="13" fill="#2B2C6B"/>
+  <circle cx="60" cy="97" r="7" fill="url(#realsense-front)"/>
+  <circle cx="148" cy="97" r="7" fill="url(#realsense-front)"/>
+  <circle cx="194" cy="97" r="5" fill="url(#realsense-front)"/>
+  <circle cx="64" cy="92" r="3" fill="#FFFFFF"/>
+  <circle cx="152" cy="92" r="3" fill="#FFFFFF"/>
+  <circle cx="197" cy="93" r="2.5" fill="#FFFFFF"/>
+</svg>

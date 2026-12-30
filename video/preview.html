@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- Preview of an animation, which 'npm run render-videos' renders into 'static/video/'. Serve this repository, such as with 'npx http-server', and open 'video/preview.html?introduction'. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>OpenRoSDE Animations</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=block">
+    <style>
+      body { margin: 0; background: #0b0c1a; }
+      svg { display: block; }
+    </style>
+    <script src="drawing.js"></script>
+    <script>document.write(`<script src="${location.search.slice(1).replace(/[^a-z-]/g, '') || 'introduction'}.js"><\/script>`);</script>
+  </head>
+  <body>
+    <div id="picture"></div>
+    <script>
+      const picture = document.getElementById('picture');
+      const show = (seconds) => { picture.innerHTML = drawFrame(seconds); };
+      const play = async () => {
+        const files = await Promise.all(['cobotta', 'fetch', 'hsr', 'kachaka', 'reachy-mini', 'sciurus17', 'spacenav', 'turtlebot3', 'ur5e'].map(async (name) => [name, await (await fetch(`../static/img/robots/${name}.svg`)).text()]));
+        readSilhouettes(Object.fromEntries(files));
+        const frame = (now) => { show((now / 1000) % DURATION); requestAnimationFrame(frame); };
+        requestAnimationFrame(frame);
+      };
+      // The renderer opens the file itself, hands over the silhouettes, and calls 'show' for each frame.
+      if (location.protocol !== 'file:') { play(); }
+    </script>
+  </body>
+</html>

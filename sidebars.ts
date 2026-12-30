@@ -21,6 +21,8 @@ const sidebars: SidebarsConfig = {
         'guides/extensions',
         'guides/ros2',
         'guides/robot-models',
+        'guides/command-line',
+        'guides/mcp-server',
       ],
     },
     {
