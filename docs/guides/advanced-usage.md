@@ -155,7 +155,7 @@ They can be found on the Ubuntu development machine at:
 - `docker/openrosde-base/scripts/initialize-docker-container.bash`: A startup script referenced in `docker-compose.yaml` and thus also invoked when (re)starting the container, most frequently the first time that `RUN-DOCKER-CONTAINER.bash` is run after the container is either stopped (Ubuntu development machine reboot) or rebuilt.
   It executes the internal commands needed at the startup of the container (for example, to maintain the container running in the background).
 - `docker/openrosde-base/scripts/initialize-bash-shell.bash`: A shell script appended to `/root/.bashrc` at the end of the `Dockerfile` to set up the Bash shell environment inside the container (terminal colors, shell functions, symbolic links, binary paths, environment sourcing, etc.).
-  Theoretically, its content could be written directly in the `Dockerfile`, but this would result in complex lines of code as helpful Bash syntaxes like here-documents are not supported by Docker.
+  Its content could be written directly in the `Dockerfile`, but a separate script stays readable and is checked by ShellCheck.
   It is automatically sourced by `/root/.bashrc` every time the user enters the Bash shell inside the container, most likely every time `RUN-DOCKER-CONTAINER.bash` is run.
 
 :::note

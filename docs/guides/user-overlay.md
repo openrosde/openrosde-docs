@@ -111,11 +111,9 @@ The user workspace is automatically:
 
 ## ➕ Adding an Environment Variable
 
-1. Add a default in [`.env`](https://github.com/openrosde/openrosde/blob/main/.env) under the `User overlay configuration` section (example: `OPENROSDE_USER_MY_VAR=default-value`).
+1. Add the variable to `.env.custom`, as [`env/user.env`](https://github.com/openrosde/openrosde/blob/main/env/user.env) shows (example: `OPENROSDE_USER_MY_VAR=my-value`).
 
-2. Override it in `.env.custom` if needed.
-
-3. Expose it to the container by editing [`docker/docker-compose-user.yaml`](https://github.com/openrosde/openrosde/blob/main/docker/docker-compose-user.yaml):
+2. Expose it to the container by editing [`docker/docker-compose-user.yaml`](https://github.com/openrosde/openrosde/blob/main/docker/docker-compose-user.yaml):
 
     ```yaml
     services:
@@ -136,5 +134,5 @@ The user workspace is automatically:
 | CI/CD          | None (built locally)                                                                         | The CI of the core, and the workflow `test-with-openrosde.yml` of the platform repository                      |
 | Image registry | Local-only (`openrosde-local/<setup>/user-devel:latest`, which no `docker push` can publish) | Published by the CI to `ghcr.io/openrosde/<platform>-devel` as `main` and `dev`, and as `vX.Y.Z` for a release |
 
-If you need anything beyond the user overlay (custom Gazebo worlds for an existing platform, additional FlexBE behaviors, etc.), keep it in the user overlay first.
+If you need more than a small customization (custom Gazebo worlds for an existing platform, additional FlexBE behaviors, etc.), start in the user overlay.
 Promote it to a platform package or a new platform only when it stabilizes and is ready to be shared upstream.
