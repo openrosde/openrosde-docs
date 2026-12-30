@@ -98,7 +98,7 @@ const config: Config = {
       {
         docs: {
           sidebarPath: './sidebars.ts',
-          editUrl: 'https://github.com/openrosde/openrosde-docs/edit/main/',
+          editUrl: 'https://github.com/openrosde/openrosde-docs/edit/dev/',
           showLastUpdateTime: false,
         },
         blog: false,

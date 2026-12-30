@@ -1,0 +1,96 @@
+# AGENTS.md
+
+Instructions for AI agents and people working on this repository, the source of https://openrosde.org/, which `README.md` describes.
+
+<!-- shared-conventions:start -->
+
+## Shared Conventions
+
+These rules are the same in every repository of OpenRoSDE, for people and AI agents alike.
+This copy is complete, so nothing outside this repository is needed to follow it.
+Its source is `AGENTS.md` of `openrosde/openrosde`, at https://github.com/openrosde/openrosde/blob/dev/AGENTS.md.
+The maintainers update every copy at once from that source, so propose a change there, and never edit a copy.
+Another section of this file can add to these rules or name an exception, and that section then wins.
+
+### Permission & Review
+
+- Ask the person you work for before every `git add`, `git commit`, `git push`, `git merge`, `git rebase`, `git reset`, and branch deletion, and show the diff first.
+- Ask before opening, editing, closing, or merging an issue or a pull request, and before publishing a tag or a release, since everything here is public.
+- Treat a permission as given for one change only, never for the next one, and never a finished task as permission to commit it.
+- Leave every change in the working tree until a person has reviewed it, then summarize what changed and propose the commit message.
+- Check `git status` and the current branch before starting, and ask before switching branches in a working tree that holds changes you did not make.
+- Never stash, reset, restore, check out over, or clean a change that you did not make.
+
+### Unattended Work
+
+- Treat every session as attended unless the request says otherwise, and ask as Permission & Review describes.
+- Take a request to work unattended, whether for an hour or overnight, as the permission to commit and push on the branches of that task, never on `dev` or `main`, and to open its pull requests, without asking for each step.
+- Set aside during unattended work every merge into `dev` or `main`, tag, release, deletion of a branch or of data, use of a real device, and command that can move a real robot, unless the request names it, then carry on with the rest and list in the final report what waits for a person.
+- Count as a real device any hardware outside the simulation, such as a robot, its computer, a gripper, or a camera.
+
+### Branches & Commits
+
+- Land every change on `dev`, through a pull request from a branch of its own that starts from the latest `dev` of the remote.
+- Leave `main` to the maintainers, since it holds the released or published state, and `dev` reaches it only through a pull request that a maintainer asks for, such as the one of a release.
+- Never push to `dev` or `main`, which change only through pull requests, since GitHub does not stop the account of a maintainer.
+- Never force push to `dev` or `main`, and never rewrite published history.
+- Write a commit message as a [Conventional Commit](https://www.conventionalcommits.org/en/v1.0.0/), `type: subject` or `type(scope): subject`, with one of the types `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, or `revert`, and an imperative, lowercase subject with no final period.
+- Mark a breaking change with `!` after the type and a `BREAKING CHANGE:` footer.
+- Keep one logical change per commit.
+- Close a commit written by an agent with a `Co-authored-by: <agent and model> <noreply address>` trailer after a blank line, as [GitHub documents it](https://docs.github.com/en/pull-requests/committing-changes-to-your-project/creating-and-editing-commits/creating-a-commit-with-multiple-authors), while the person who asked for the work stays the author.
+- Name a branch `<type>/<description>`, as [Conventional Branch](https://conventionalbranch.org/) does, with the type of a Conventional Commit and a lowercase, hyphenated description that opens with a verb in the imperative mood, such as `feat/add-extension-parts` or `fix/allow-anonymous-pull`.
+- Name a release branch `release/vX.Y.Z`, the one name without a verb.
+- Leave a branch that already exists under its name.
+- Never put a secret, such as a token, a password, or an API key, in a tracked file, a commit message, or a log, and stop and ask when a value looks like one.
+
+### Pull Requests & Issues
+
+- Read the Shared Workflow before opening a pull request or an issue, in `CONTRIBUTING.md` of this repository, or, where it holds none, in the default of the organization, at https://github.com/openrosde/.github/blob/main/CONTRIBUTING.md.
+- Title a pull request as a Conventional Commit, and describe it with the sections Summary, Changes, Testing, Related, and Changelog.
+- Add one line under `## [Unreleased]` of `CHANGELOG.md` in a repository that keeps one, in the format of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and write `None` under Changelog in one that keeps none.
+- Title an issue with a plain descriptive sentence, never in the format of a commit, and categorize it with the labels of the repository.
+
+### Real Robots
+
+- Never publish a topic, call a service or an action, or start a node or a launch file that can move a real robot or its gripper, unless a person is with the robot and has asked for it.
+- Never run a script or open a layout that reaches the computer of a real robot or starts its drivers, such as `BRINGUP-ROS-ROBOT.bash`, `RESTART-CHRONY-SERVICE.bash`, or a `default-realworld` layout, unless a person is with the robot and has asked for it.
+- Check a change in Gazebo first, and leave the test on the real robot to a person standing by it.
+
+### Working Rules
+
+- Change only what was asked, match the style of the file, and never reflow or reformat a line that the change does not touch.
+- Make a script safe to run twice, and guard every step that deletes or overwrites something.
+- Run the checks of the repository before reporting a change as done, and say plainly what was not checked.
+- Never invent a fact, a version, a path, a link, or a citation.
+- Update the documentation in the same change as the behavior it describes.
+
+### Writing Style
+
+- Write US English.
+- Write one sentence per line in Markdown, comments, commit bodies, and GitHub texts, and never wrap a sentence to fit a width.
+- Use no em dash, en dash, or semicolon in prose, and use a comma, a colon, parentheses, or a new sentence instead, while the hyphen stays in compound words, identifiers, and CLI flags.
+- Put code in backticks in Markdown and GitHub texts, such as a file name, a path, a command, a variable, a function, or a ROS package, and use single quotes for it only in the comments of a Bash script or a launch file.
+- Write a heading in Title Case, with articles, short prepositions, and short conjunctions in lowercase unless they open it.
+- State in a guide or a document only what holds today, and leave history to the changelog and the commits.
+- Link a convention or a standard to its official website wherever a document relies on it, such as [Semantic Versioning](https://semver.org/), so that a reader or an agent can follow the link to the rules themselves.
+
+<!-- shared-conventions:end -->
+
+## Site Deployment
+
+- Every push to `main` deploys the public website, so `dev` reaches `main` only through a pull request that a maintainer asks for.
+
+## Content Rules
+
+- Follow the Writing Guidelines of `README.md`.
+- Change a guide in the core first, in the document that the Directory Structure page maps to it, then carry the change here.
+- Leave the Shared Workflow of `docs/project/contributing.md` to `scripts/copy-shared-rules.bash` of the core, which writes it between the MDX comments `{/* shared-workflow:start */}` and `{/* shared-workflow:end */}`, since the site reads no HTML comment.
+- Change `src/css/sibling.css` and `src/theme/Footer/Layout/index.tsx` only together with the same files of https://github.com/openrois/openrois-docs, which another maintainer looks after, so ask first.
+- Never edit `build/` or `.docusaurus/`, which the build writes.
+- Keep every page public, with no name of a private repository, a client, or a machine.
+
+## Checking Commands
+
+- Install the dependencies with `npm ci`, on Node.js 20 or later.
+- Run `npm run typecheck` and `npm run build` before reporting a change as done, since the build fails on a broken link or anchor.
+- Preview the site with `npm start`, at http://localhost:3000.

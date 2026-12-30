@@ -64,6 +64,10 @@ The settings of the repository must select GitHub Actions as the source of GitHu
 - Keep `static/img/openrois-logo.svg` a copy of `static/img/logo.svg` of [https://github.com/openrois/openrois-docs](https://github.com/openrois/openrois-docs).
 - Change `src/css/sibling.css` and `src/theme/Footer/Layout/index.tsx` in the same way in [https://github.com/openrois/openrois-docs](https://github.com/openrois/openrois-docs), which shares them word for word.
 
+## 🤝 Contributing
+
+Open pull requests into `dev`, and follow [`AGENTS.md`](AGENTS.md) and the contributing guide of the organization, [https://github.com/openrosde/.github/blob/main/CONTRIBUTING.md](https://github.com/openrosde/.github/blob/main/CONTRIBUTING.md).
+
 ## ⚖️ License
 
 Content and code in this repository are licensed under the [Apache License 2.0](LICENSE).
