@@ -10,6 +10,13 @@ OpenRoSDE runs ROS 1 and ROS 2 side by side, and never drops ROS 1, since robots
 Each platform declares the ROS it runs in its template, and everything else follows from that choice: the base image, the workspaces, the launch tool, the `tmux` panes of the core, the network settings, and the jobs of the CI.
 Clients such as Coarobo Viewport and Coarobo Sightline reach either ROS through `rosbridge` on port `9090`, so no bridge between ROS 1 and ROS 2 is needed.
 
+:::warning
+
+**Everything on ROS 2 has run in simulation or with mock hardware only, and never on a real robot or a real device.**
+Keep a person beside a real robot, with its emergency stop at hand, for its first motions on ROS 2.
+
+:::
+
 ```mermaid
 flowchart TD
     template["Template of the platform<br/>'env/#lt;platform#gt;.env'"]
