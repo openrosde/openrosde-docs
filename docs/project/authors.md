@@ -30,7 +30,7 @@ The list below follows the `README.md` of the core.
 ## 🙏 Contributors
 
 - Hiroyuki Okada
-- Kazuki Miyzawa
+- Kazuki Miyazawa
 - Keisuke Takeshita
 - Kensuke Iwata
 - Luis Contreras

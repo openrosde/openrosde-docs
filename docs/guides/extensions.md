@@ -327,7 +327,7 @@ The workflows of `.github/workflows/` run the scripts of `gitlab-ci/`, a folder 
 
 ### 🔁 Testing a Public Extension
 
-A public extension tests its pull requests and its branch `main` against the core with a workflow of its own, `.github/workflows/test-with-openrosde.yml`, that calls `extension.yml`, as every platform and every device of OpenRoSDE does:
+A public extension tests its pull requests and its branches `dev` and `main` against the core with a workflow of its own, `.github/workflows/test-with-openrosde.yml`, that calls `extension.yml`, as every platform and every device of OpenRoSDE does:
 
 ```yaml
 name: Test with OpenRoSDE
@@ -335,6 +335,7 @@ name: Test with OpenRoSDE
 on:
   push:
     branches:
+      - dev
       - main
   pull_request:
   workflow_dispatch:
