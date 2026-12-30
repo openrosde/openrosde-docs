@@ -47,7 +47,7 @@ npm run typecheck  # type-check the configuration and the pages
 ## 🚀 Deployment
 
 The workflow `deploy.yml` builds the site on every push to `main` and deploys it with GitHub Pages to the custom domain `openrosde.org`, which `static/CNAME` names.
-The workflow `test-deploy.yml` builds the site on every pull request into `main`, so a broken link fails the pull request rather than the deployment.
+The workflow `test-deploy.yml` builds the site on every pull request into `dev` or `main`, so a broken link fails the pull request rather than the deployment.
 Both workflows pin every action to the full commit SHA of a release, with its version in a comment, and grant each job only the permissions it needs.
 The settings of the repository must select GitHub Actions as the source of GitHub Pages, and `openrosde.org` as its custom domain.
 

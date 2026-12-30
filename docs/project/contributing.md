@@ -12,7 +12,7 @@ It follows [`CONTRIBUTING.md`](https://github.com/openrosde/openrosde/blob/dev/C
 
 ## 📋 General Contribution Guidelines
 
-- Follow the [Shared Workflow](#-shared-workflow) below, which every repository of OpenRoSDE carries, from the first branch to the changelog.
+- Follow the [Shared Workflow](#-shared-workflow) below, which holds for every repository of OpenRoSDE, from the first branch to the changelog.
 - Read [`AGENTS.md`](https://github.com/openrosde/openrosde/blob/dev/AGENTS.md) for coding conventions, code style rules, and architecture details: these apply to both human contributors and AI agents.
 
 ## 🔄 Shared Workflow

@@ -25,7 +25,7 @@ flowchart TD
         build["'BUILD-DOCKER-IMAGE.bash'"]
         run["'RUN-DOCKER-CONTAINER.bash'"]
         env --> loader
-        setup -->|"Install Docker, CUDA, etc."| build
+        setup -->|"Install Docker, Nvidia Container Toolkit, etc."| build
         loader --> build
         loader --> run
     end
@@ -40,7 +40,7 @@ flowchart TD
 
     subgraph container["Docker container"]
         shared["'openrosde_catkin_ws'<br/>(shared packages)"]
-        platws["'OPENROSDE_ROBOT_PLATFORM_catkin_ws'<br/>(platform packages)"]
+        platws["'#lt;platform#gt;_catkin_ws'<br/>(platform packages)"]
         userws["'user_catkin_ws'<br/>(user overlay packages)"]
         rosenv["ROS environment<br/>(Gazebo, RViz, FlexBE, etc.)"]
         shared --> rosenv
