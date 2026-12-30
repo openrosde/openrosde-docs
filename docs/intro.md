@@ -66,7 +66,7 @@ Extensions cloned into `extensions/` can add their own layers between Layers 2 a
 ## 🤖 Supported Robot Platforms
 
 Each canonical platform lives in a repository of its own, which OpenRoSDE finds by name once it is cloned into `extensions/`.
-Every platform runs ROS 1 Noetic, apart from `turtlebot3-ros2`, which runs ROS 2 Lyrical beside it.
+Every platform runs ROS 1 Noetic, apart from `turtlebot3-ros2`, which runs ROS 2 Lyrical beside it, in simulation alone so far and never on a real robot.
 [Platforms & Devices](platforms.md) lists the robots and the devices with their repositories.
 
 ## 🧭 Where to Go Next

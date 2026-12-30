@@ -22,7 +22,7 @@ OpenRoSDE treats every extension the same way, and only what an extension holds 
 | Device    | One upstream driver of hardware anyone can buy, such as a gripper, a camera, or an input device, with every model that driver supports, and naming no robot | The driver                              | `openrosde-device-realsense` |
 | Extension | Anything else added beside a platform, such as the bindings of a product, the packages of a lab, or the setups of a company                                 | Its owner or its purpose                | `my-lab-packages`            |
 
-A device covers a family rather than one model, since one driver usually supports a whole product line: `openrosde-device-onrobot` covers the OnRobot RG and VG grippers, and `openrosde-device-spacenav` every 3Dconnexion device that `spacenavd` supports.
+A device covers a family rather than one model, since one driver usually supports a whole product line: `openrosde-device-onrobot` covers the OnRobot RG2 and RG6 grippers, and `openrosde-device-spacenav` every 3Dconnexion device that `spacenavd` supports.
 A device ships no `tmux/*.panes`, since which of its launch files run, and with which arguments, is the choice of each setup, whose panes start them.
 
 A **setup** is one installation of a robot: the platform, devices, and extensions it pins, the description that mounts the devices, and the calibration, addresses, serial numbers, layouts, and runbook of that installation alone.

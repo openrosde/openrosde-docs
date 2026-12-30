@@ -13,6 +13,14 @@ OpenRoSDE finds them by name once they are cloned into `extensions/`, as the [Ex
 
 A platform holds one robot as sold, with its public drivers.
 Every platform runs ROS 1 Noetic, apart from `turtlebot3-ros2`, which runs ROS 2 Lyrical beside it, as the [ROS 2](guides/ros2.md) guide describes.
+The [Roadmap](project/roadmap.md#ros-2-beside-ros-1) lists the platforms that come next on ROS 2.
+
+:::warning
+
+**Everything on ROS 2 has run in simulation or with mock hardware only, and never on a real robot or a real device.**
+Keep a person beside a real robot, with its emergency stop at hand, for its first motions on ROS 2.
+
+:::
 
 | Platform          | Robot                                                                                                        | ROS           | Repository                                                                                                               | Documentation                                                                                                                                             |
 | ----------------- | ------------------------------------------------------------------------------------------------------------ | ------------- | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -39,7 +47,7 @@ A setup activates the devices it mounts in `OPENROSDE_ROBOT_EXTENSIONS`, as [Set
 
 | Device                       | Hardware                                                                   | Repository                                                                                                         |
 | ---------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `openrosde-device-onrobot`   | The OnRobot RG and VG grippers                                             | [https://github.com/openrosde/openrosde-device-onrobot](https://github.com/openrosde/openrosde-device-onrobot)     |
+| `openrosde-device-onrobot`   | The OnRobot RG2 and RG6 grippers                                           | [https://github.com/openrosde/openrosde-device-onrobot](https://github.com/openrosde/openrosde-device-onrobot)     |
 | `openrosde-device-realsense` | The RealSense cameras                                                      | [https://github.com/openrosde/openrosde-device-realsense](https://github.com/openrosde/openrosde-device-realsense) |
 | `openrosde-device-spacenav`  | Every 3Dconnexion device that `spacenavd` supports, such as the SpaceMouse | [https://github.com/openrosde/openrosde-device-spacenav](https://github.com/openrosde/openrosde-device-spacenav)   |
 
