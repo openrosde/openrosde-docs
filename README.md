@@ -63,9 +63,9 @@ The settings of the repository must select GitHub Actions as the source of GitHu
 
 ## ✍️ Writing Guidelines
 
-- Keep each page faithful to the document of the core it comes from, as the Directory Structure page lists, and change the document of the core first, so that the site and the core never contradict each other.
+- Keep each page faithful to the document of the core it comes from, as the [Directory Structure](docs/reference/directory-structure.md) page lists, and change the document of the core first, so that the site and the core never contradict each other.
 - Copy the guides with `npm run copy-guides` from a checkout of the core on the version to publish, and never edit a copied page by hand, apart from its front matter.
-- Check the pages that describe the core in words of their own after a copy, such as the Introduction, the Quick Start, Platforms & Devices, and the homepage.
+- Check the pages that describe the core in words of their own after a copy, such as the [Introduction](docs/intro.md), the [Quick Start](docs/getting-started/quick-start.md), [Platforms & Devices](docs/platforms.md), and the homepage.
 - Mark anything not yet implemented as in progress or planned, and never describe a feature the core does not have.
 - Write one sentence per line, so that every change reads as a clean diff.
 - Use "OpenRoSDE" for the project and "Apache-2.0" for the license.
