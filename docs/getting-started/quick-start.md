@@ -69,7 +69,7 @@ This ensures that all the contributors work in the exact same software environme
     ```
 
     The session opens its dashboard, which shows the state of every launch file, then its tabs in the same standard order on every platform, `robot`, `extra`, `tools`, `user`, and `host`, and leaves out a tab with no pane.
-    The first pane of the tab `robot` shows how to use its tabs and panes, which `openrosde-help` prints again in any shell of the container.
+    The first pane of the tab `Robot` shows how to use its tabs and panes, which `openrosde-help` prints again in any shell of the container.
 
 :::note
 
