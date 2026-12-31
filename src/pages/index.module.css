@@ -5,10 +5,37 @@
  */
 
 /* Hero */
-.windowCode {
-  margin: 0;
-  border-radius: 0;
-  box-shadow: none;
+.videoWrap {
+  position: relative;
+  background: #0b0c1a;
+}
+
+.video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.playButton {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  margin: auto;
+  border: none;
+  border-radius: 999px;
+  background: var(--ifm-color-primary);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+/* Session */
+.sessionFigure {
+  max-width: 75rem;
+  margin: 0 auto 2.5rem;
 }
 
 /* Layers */
@@ -73,6 +100,7 @@
 
 /* Platforms and devices */
 .groupTitle {
+  text-align: center;
   margin: 0 0 1rem;
   font-size: 0.9rem;
   font-weight: 700;
@@ -82,44 +110,45 @@
 }
 
 .repoGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 1rem;
   margin-bottom: 2.2rem;
 }
 
 .repoCard {
   display: flex;
+  flex: 0 1 calc((100% - 3rem) / 4);
   flex-direction: column;
-  gap: 0.45rem;
-  padding: 1.2rem 1.3rem;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 1.4rem 1rem 1.2rem;
   border-radius: var(--sibling-radius-card);
   border: 1px solid var(--sibling-border);
   background: var(--sibling-surface);
   color: inherit;
-  transition: border-color 0.15s ease;
+  text-align: center;
+  transition: border-color 0.15s ease, transform 0.15s ease;
 }
 
 .repoCard:hover {
   text-decoration: none;
   color: inherit;
   border-color: rgba(var(--sibling-primary-rgb), 0.45);
+  transform: translateY(-3px);
 }
 
 .repoCard h3 {
-  margin: 0;
+  margin: 0.6rem 0 0;
   font-size: 1.02rem;
   color: var(--sibling-ink);
 }
 
-.repoName {
-  align-self: flex-start;
-  font-size: 0.78rem;
-  border: none;
-  background: transparent;
-  padding: 0;
-  color: var(--ifm-color-primary);
-  overflow-wrap: anywhere;
+.repoPicture {
+  width: 100%;
+  max-width: 11rem;
+  height: auto;
 }
 
 .repoDetail {
@@ -133,8 +162,8 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .repoGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .repoCard {
+    flex-basis: calc((100% - 2rem) / 3);
   }
 
   .layerArrow {
@@ -143,7 +172,7 @@
 }
 
 @media screen and (max-width: 640px) {
-  .repoGrid {
-    grid-template-columns: minmax(0, 1fr);
+  .repoCard {
+    flex-basis: calc((100% - 1rem) / 2);
   }
 }

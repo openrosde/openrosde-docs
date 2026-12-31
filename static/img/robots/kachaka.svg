@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none" role="img" aria-label="Silhouette of the Kachaka">
+  <defs>
+    <linearGradient id="kachaka-back" x1="-96" y1="-48" x2="352" y2="304" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#D9D9D9"/>
+      <stop offset="0.5" stop-color="#5E5FC2"/>
+      <stop offset="1" stop-color="#D9D9D9"/>
+    </linearGradient>
+    <linearGradient id="kachaka-front" x1="16" y1="16" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#729FFF"/>
+      <stop offset="0.5" stop-color="#5E5FC2"/>
+      <stop offset="1" stop-color="#729FFF"/>
+    </linearGradient>
+    <linearGradient id="kachaka-over" x1="16" y1="16" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0.1" stop-color="#99C5FF"/>
+      <stop offset="0.5" stop-color="#8092F0"/>
+      <stop offset="0.9" stop-color="#99C5FF"/>
+    </linearGradient>
+  </defs>
+  <rect x="50" y="40" width="10" height="164" rx="4" fill="url(#kachaka-back)"/>
+  <rect x="196" y="40" width="10" height="164" rx="4" fill="url(#kachaka-back)"/>
+  <rect x="42" y="34" width="172" height="14" rx="6" fill="url(#kachaka-over)"/>
+  <rect x="42" y="88" width="172" height="13" rx="6" fill="url(#kachaka-over)"/>
+  <rect x="42" y="142" width="172" height="13" rx="6" fill="url(#kachaka-over)"/>
+  <rect x="72" y="60" width="30" height="28" rx="6" fill="url(#kachaka-back)"/>
+  <rect x="110" y="70" width="48" height="18" rx="5" fill="url(#kachaka-front)"/>
+  <rect x="140" y="112" width="40" height="30" rx="7" fill="url(#kachaka-back)"/>
+  <circle cx="94" cy="128" r="14" fill="url(#kachaka-front)"/>
+  <rect x="66" y="208" width="30" height="20" rx="8" fill="url(#kachaka-back)"/>
+  <rect x="160" y="208" width="30" height="20" rx="8" fill="url(#kachaka-back)"/>
+  <path d="M46 196 C46 184 54 176 66 176 H190 C202 176 210 184 210 196 V204 C210 213 204 218 196 218 H60 C52 218 46 213 46 204 Z" fill="url(#kachaka-front)"/>
+  <rect x="98" y="190" width="60" height="12" rx="6" fill="#2B2C6B"/>
+  <rect x="112" y="194" width="32" height="4" rx="2" fill="url(#kachaka-over)"/>
+</svg>

@@ -1,4 +1,4 @@
-import type {ReactNode} from 'react';
+import {useEffect, useRef, useState, type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
@@ -14,29 +14,12 @@ const GITHUB_REPO = 'https://github.com/openrosde/openrosde';
 const PAPER_DOI = '10.1080/01691864.2022.2068353';
 const PAPER_URL = `https://doi.org/${PAPER_DOI}`;
 
-const QUICK_START = `git clone https://github.com/openrosde/openrosde.git
-cd openrosde/
-bash ./SETUP-DEVEL-MACHINE.bash
-sudo reboot
-
-git clone \\
-  https://github.com/openrosde/openrosde-platform-turtlebot3.git \\
-  extensions/openrosde-platform-turtlebot3
-bash ./SWITCH-ROBOT-PLATFORM.bash turtlebot3
-
-bash ./BUILD-DOCKER-IMAGE.bash
-bash ./RUN-DOCKER-CONTAINER.bash
-# Once, inside the container:
-openrosde-initialize-new-container
-# Back on the host, after Ctrl+d:
-bash ./RUN-TMUX-SESSION.bash`;
-
 type Layer = {tag: string; name: string; body: ReactNode};
 
 const LAYERS: Layer[] = [
   {
     tag: 'Layer 1',
-    name: 'openrosde-base',
+    name: 'openrosde-base-ros1',
     body: (
       <>
         The shared toolchain: Ubuntu 20.04, ROS Noetic, Gazebo, and FlexBE, or Ubuntu 26.04 and
@@ -137,25 +120,71 @@ const FEATURES: Feature[] = [
     ),
     to: '/docs/guides/advanced-usage',
   },
+  {
+    tag: 'Dashboard',
+    title: 'A Dashboard in Every Session',
+    body: (
+      <>
+        The first tab of a session shows the setup, the container, and the state of every launch
+        file on one screen, and starts or stops each of them with one key.
+      </>
+    ),
+    to: '/docs/guides/command-line',
+  },
+  {
+    tag: 'Command',
+    title: 'One Command for People & Programs',
+    body: (
+      <>
+        The <code>openrosde</code> command shows what is selected and what runs, starts and stops a
+        launch file, and answers in JSON with stable exit codes.
+      </>
+    ),
+    to: '/docs/guides/command-line',
+  },
+  {
+    tag: 'AI Agents',
+    title: 'An MCP Server for AI Agents',
+    body: (
+      <>
+        An AI agent observes a robot through the Model Context Protocol, and drives a simulation
+        once a person allows it, never a real robot.
+      </>
+    ),
+    to: '/docs/guides/mcp-server',
+  },
 ];
 
 type Repository = {name: string; title: string; detail: string};
+
+// Each repository has its silhouette in static/img/robots/, under its name without this prefix.
+const SILHOUETTE_PREFIX = /^openrosde-(platform|device)-/;
 
 const PLATFORMS: Repository[] = [
   {name: 'openrosde-platform-cobotta', title: 'Denso COBOTTA', detail: 'ROS 1 Noetic'},
   {name: 'openrosde-platform-fetch', title: 'Fetch Robotics Fetch', detail: 'ROS 1 Noetic'},
   {name: 'openrosde-platform-hsr', title: 'Toyota HSR (Human Support Robot)', detail: 'ROS 1 Noetic'},
+  {name: 'openrosde-platform-kachaka', title: 'Preferred Robotics Kachaka', detail: 'ROS 2 Lyrical'},
+  {
+    name: 'openrosde-platform-reachy-mini',
+    title: 'Pollen Robotics Reachy Mini',
+    detail: 'ROS 2 Lyrical',
+  },
   {name: 'openrosde-platform-sciurus17', title: 'RT Sciurus17', detail: 'ROS 1 Noetic'},
   {
     name: 'openrosde-platform-turtlebot3',
     title: 'Robotis TurtleBot3 (Waffle Pi)',
     detail: 'ROS 1 Noetic & ROS 2 Lyrical',
   },
-  {name: 'openrosde-platform-ur5e', title: 'Universal Robots UR5e', detail: 'ROS 1 Noetic'},
+  {
+    name: 'openrosde-platform-ur5e',
+    title: 'Universal Robots UR5e',
+    detail: 'ROS 1 Noetic & ROS 2 Lyrical',
+  },
 ];
 
 const DEVICES: Repository[] = [
-  {name: 'openrosde-device-onrobot', title: 'OnRobot RG & VG Grippers', detail: 'Gripper'},
+  {name: 'openrosde-device-onrobot', title: 'OnRobot RG2 & RG6 Grippers', detail: 'Gripper'},
   {name: 'openrosde-device-realsense', title: 'RealSense Cameras', detail: 'Camera'},
   {name: 'openrosde-device-spacenav', title: '3Dconnexion SpaceMouse', detail: 'Input device'},
 ];
@@ -231,6 +260,85 @@ function HeroLinks(): ReactNode {
   );
 }
 
+type Video = {name: string; width: number; height: number; label: string};
+
+// 'npm run render-videos' renders each video and its poster into static/video/.
+function LoopingVideo({name, width, height, label}: Video): ReactNode {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [isStopped, setIsStopped] = useState(false);
+  const poster = useBaseUrl(`/video/${name}-poster.webp`);
+  const webm = useBaseUrl(`/video/${name}.webm`);
+  const mp4 = useBaseUrl(`/video/${name}.mp4`);
+
+  // Browsers play a video by themselves only when it is muted, and React does not always write the muted attribute, so set it from script and start the video here.
+  // A visitor who asked for less motion, or whose browser refuses, gets a play button instead.
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setIsStopped(true);
+      return undefined;
+    }
+    video.muted = true;
+    let check = 0;
+    // Play only while the video is on the screen, so that the ones further down load once a visitor reaches them.
+    const observer = new IntersectionObserver(([entry]) => {
+      window.clearTimeout(check);
+      if (!entry.isIntersecting) {
+        video.pause();
+        return;
+      }
+      // Leaving the screen ends a start that still loads, which is no refusal of the browser.
+      video.play().catch((error: DOMException) => {
+        if (error.name !== 'AbortError') setIsStopped(true);
+      });
+      // Some browsers accept the video, then never advance.
+      check = window.setTimeout(() => {
+        if (video.currentTime < 0.1) setIsStopped(true);
+      }, 8000);
+    });
+    observer.observe(video);
+    return () => {
+      window.clearTimeout(check);
+      observer.disconnect();
+    };
+  }, []);
+
+  const play = () => {
+    const video = ref.current;
+    if (!video) return;
+    video.muted = true;
+    video.play().catch(() => setIsStopped(true));
+  };
+
+  return (
+    <div className={styles.videoWrap}>
+      <video
+        ref={ref}
+        className={styles.video}
+        width={width}
+        height={height}
+        muted
+        loop
+        playsInline
+        preload="none"
+        poster={poster}
+        onPlaying={() => setIsStopped(false)}
+        aria-label={label}>
+        <source src={mp4} type="video/mp4" />
+        <source src={webm} type="video/webm" />
+      </video>
+      {isStopped && (
+        <button type="button" className={styles.playButton} onClick={play} aria-label="Play the animation">
+          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+            <path d="M8 5v14l11-7z" fill="currentColor" />
+          </svg>
+        </button>
+      )}
+    </div>
+  );
+}
+
 function Hero(): ReactNode {
   const logoUrl = useBaseUrl('/img/logo.svg');
   return (
@@ -274,14 +382,17 @@ function Hero(): ReactNode {
                 <span />
                 <span />
                 <span />
-                <em>Ubuntu development machine</em>
+                <em>openrosde.org</em>
               </div>
-              <CodeBlock language="bash" className={styles.windowCode}>
-                {QUICK_START}
-              </CodeBlock>
+              <LoopingVideo
+                name="introduction"
+                width={1920}
+                height={1200}
+                label="Animation without sound: three Docker layers form one container, the same on the computers of a student, a researcher, and an engineer. One command switches from robot to robot. An arm follows the same session in simulation and as a real robot."
+              />
             </div>
             <figcaption className="sibling-hero__caption">
-              From a fresh Ubuntu machine to a container of the TurtleBot3 platform.{' '}
+              What OpenRoSDE does, in half a minute.{' '}
               <Link to="/docs/getting-started/quick-start">Follow the Quick Start →</Link>
             </figcaption>
           </figure>
@@ -342,6 +453,16 @@ function Features(): ReactNode {
           <span className="sibling-kicker">What OpenRoSDE Provides</span>
           <Heading as="h2">From the First Container to the Real Robot</Heading>
         </div>
+        <figure className={styles.sessionFigure}>
+          <div className="sibling-window">
+            <LoopingVideo
+              name="session"
+              width={1920}
+              height={1200}
+              label="Animation without sound: one command opens the session of the UR5e on ROS 2 in simulation. The dashboard lists its launch files, and one key starts each of them. The arm appears, follows a planned path, then moves under the hand of a person, while each launch file runs in its own pane."
+            />
+          </div>
+        </figure>
         <div className="sibling-card-grid">
           {FEATURES.map((f) => (
             <Link key={f.title} to={f.to} className="sibling-card">
@@ -357,15 +478,22 @@ function Features(): ReactNode {
   );
 }
 
+function RepositoryCard({item}: {item: Repository}): ReactNode {
+  const silhouetteUrl = useBaseUrl(`/img/robots/${item.name.replace(SILHOUETTE_PREFIX, '')}.svg`);
+  return (
+    <Link href={`${GITHUB_ORG}/${item.name}`} className={styles.repoCard}>
+      <img className={styles.repoPicture} src={silhouetteUrl} alt="" width={176} height={176} loading="lazy" />
+      <Heading as="h3">{item.title}</Heading>
+      <span className={styles.repoDetail}>{item.detail}</span>
+    </Link>
+  );
+}
+
 function RepositoryGrid({items}: {items: Repository[]}): ReactNode {
   return (
     <div className={styles.repoGrid}>
       {items.map((item) => (
-        <Link key={item.name} href={`${GITHUB_ORG}/${item.name}`} className={styles.repoCard}>
-          <Heading as="h3">{item.title}</Heading>
-          <code className={styles.repoName}>{item.name}</code>
-          <span className={styles.repoDetail}>{item.detail}</span>
-        </Link>
+        <RepositoryCard key={item.name} item={item} />
       ))}
     </div>
   );
@@ -377,11 +505,12 @@ function Platforms(): ReactNode {
       <div className="container">
         <div className="sibling-section__head">
           <span className="sibling-kicker">Platforms & Devices</span>
-          <Heading as="h2">Six Robot Platforms & Three Devices, Each in Its Own Repository</Heading>
+          <Heading as="h2">Robot Platforms & Devices, Each in Its Own Repository</Heading>
           <p>
             The core holds no platform. Each canonical platform and each public device lives in a
             repository of its own, which OpenRoSDE finds by name once it is cloned into{' '}
-            <code>extensions/</code>, and a private robot works the same way.
+            <code>extensions/</code>, and a private robot works the same way. On ROS 2, every robot has
+            moved in simulation only so far, and never as a real robot.
           </p>
         </div>
         <Heading as="h3" className={styles.groupTitle}>

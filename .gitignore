@@ -8,6 +8,9 @@
 .docusaurus
 .cache-loader
 
+# Pictures of 'npm run render-videos -- <animation> <seconds>'
+/video/frames
+
 # Misc
 .DS_Store
 .env.local
