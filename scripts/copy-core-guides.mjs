@@ -1,5 +1,5 @@
 // Copy the guides of the core of OpenRoSDE into the pages of this website, in the syntax of Docusaurus.
-// It also copies the tables of the platforms, of the devices, and of the third-party licenses, the diagram of the overview, and the tree of the files, from the 'README.md' of the core.
+// It also copies the tables of the platforms, of the devices, and of the third-party licenses, the diagram of the overview, and the tree of the files, from the 'README.md' of the core, and the pictures that the guides show into 'static/img/guides/'.
 //
 // Usage: npm run copy-guides [-- <core>]
 //
@@ -9,13 +9,14 @@
 // The guides are written in the core, so change them there, then run this script again.
 // Each page keeps its own front matter, and a new page needs only its front matter here before its first copy.
 
-import {existsSync, readFileSync, writeFileSync} from 'node:fs';
+import {copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {join, posix} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const docsDir = fileURLToPath(new URL('../docs/', import.meta.url));
 const coreDir = process.argv[2] ?? fileURLToPath(new URL('../../openrosde', import.meta.url));
 const coreUrl = 'https://github.com/openrosde/openrosde';
+const picturesDir = fileURLToPath(new URL('../static/img/guides/', import.meta.url));
 
 // Page of the website for each guide of the core.
 const pages = {
@@ -87,6 +88,11 @@ function convertLink(target, guide, page) {
   }
   if (!existsSync(join(coreDir, corePath))) {
     throw new Error(`'${target}' leads to no file of the core.`);
+  }
+  if (corePath.startsWith('docs/images/')) {
+    mkdirSync(picturesDir, {recursive: true});
+    copyFileSync(join(coreDir, corePath), join(picturesDir, posix.basename(corePath)));
+    return `/img/guides/${posix.basename(corePath)}`;
   }
   return `${coreUrl}/${corePath.endsWith('/') ? 'tree' : 'blob'}/main/${corePath.replace(/\/$/, '')}${anchor}`;
 }

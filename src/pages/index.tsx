@@ -458,8 +458,8 @@ function Features(): ReactNode {
             <LoopingVideo
               name="session"
               width={1920}
-              height={1080}
-              label="Animation without sound: one command opens the session of the TurtleBot3 on ROS 2 in simulation. The dashboard lists its launch files, and one key starts each of them. The robot appears, scans its surroundings, and drives to a target."
+              height={1200}
+              label="Animation without sound: one command opens the session of the UR5e on ROS 2 in simulation. The dashboard lists its launch files, and one key starts each of them. The arm appears, follows a planned path, then moves under the hand of a person, while each launch file runs in its own pane."
             />
           </div>
         </figure>
@@ -509,8 +509,8 @@ function Platforms(): ReactNode {
           <p>
             The core holds no platform. Each canonical platform and each public device lives in a
             repository of its own, which OpenRoSDE finds by name once it is cloned into{' '}
-            <code>extensions/</code>, and a private robot works the same way. Everything on ROS 2 has
-            run in simulation or with mock hardware only, and never on a real robot.
+            <code>extensions/</code>, and a private robot works the same way. On ROS 2, every robot has
+            moved in simulation only so far, and never as a real robot.
           </p>
         </div>
         <Heading as="h3" className={styles.groupTitle}>

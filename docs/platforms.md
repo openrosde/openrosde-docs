@@ -12,12 +12,13 @@ OpenRoSDE finds them by name once they are cloned into `extensions/`, as the [Ex
 ## 🤖 Robot Platforms
 
 A platform holds one robot as sold, with its public drivers.
-A platform that ends with `-ros1` runs ROS 1 Noetic, and one that ends with `-ros2` runs ROS 2 Lyrical, in simulation alone so far and never on a real robot, as the [ROS 2](guides/ros2.md) guide describes.
+A platform that ends with `-ros1` runs ROS 1 Noetic, and one that ends with `-ros2` runs ROS 2 Lyrical, and has moved in simulation alone so far, never on a real robot, as the [ROS 2](guides/ros2.md) guide describes.
 The [Roadmap](project/roadmap.md#ros-2-beside-ros-1) lists the platforms that come next on ROS 2.
 
 :::warning
 
-**Everything on ROS 2 has run in simulation or with mock hardware only, and never on a real robot or a real device.**
+**No real robot has moved on ROS 2 yet.**
+The driver of the UR5e has read the state of a real arm and of its gripper, and a real RealSense D435i has run, while everything else on ROS 2 has run in simulation or with mock hardware only.
 Keep a person beside a real robot, with its emergency stop at hand, for its first motions on ROS 2.
 
 :::

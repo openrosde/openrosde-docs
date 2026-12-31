@@ -25,7 +25,8 @@ ROS 1 Noetic stays beside ROS 2, since robots such as the Fetch run only on ROS 
 
 :::warning
 
-**Everything on ROS 2 has run in simulation or with mock hardware only, and never on a real robot or a real device.**
+**No real robot has moved on ROS 2 yet.**
+The driver of the UR5e has read the state of a real arm and of its gripper, and a real RealSense D435i has run, while everything else on ROS 2 has run in simulation or with mock hardware only.
 The maintainers have no access to a real Sciurus17, HSR, or COBOTTA, so those three stay untested on the real robot until someone who has one runs them.
 
 :::
@@ -33,7 +34,7 @@ The maintainers have no access to a real Sciurus17, HSR, or COBOTTA, so those th
 | Platform or device               | ROS 1                                                                 | ROS 2                                                                          | Issue                                                                     |
 | -------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
 | `openrosde-platform-turtlebot3`  | <span className="status-pill status-pill--available">Available</span> | In simulation since 3.0.0, never on a real robot                               | [#3](https://github.com/openrosde/openrosde-platform-turtlebot3/issues/3) |
-| `openrosde-platform-ur5e`        | <span className="status-pill status-pill--available">Available</span> | In review, in simulation and with mock hardware, never on a real arm           | [#4](https://github.com/openrosde/openrosde-platform-ur5e/issues/4)       |
+| `openrosde-platform-ur5e`        | <span className="status-pill status-pill--available">Available</span> | In review, in simulation, and has read a real arm without moving it            | [#4](https://github.com/openrosde/openrosde-platform-ur5e/issues/4)       |
 | `openrosde-platform-kachaka`     | None, since its maker supports ROS 2 alone                            | In review, in simulation, never on a real robot                                | [#24](https://github.com/openrosde/openrosde/issues/24)                   |
 | `openrosde-platform-reachy-mini` | None, since its driver is written for ROS 2 alone                     | In review, in simulation, never on a real robot                                | [#25](https://github.com/openrosde/openrosde/issues/25)                   |
 | `openrosde-platform-sciurus17`   | <span className="status-pill status-pill--available">Available</span> | Planned, from the ROS 2 branch of its upstream                                 | [#3](https://github.com/openrosde/openrosde-platform-sciurus17/issues/3)  |

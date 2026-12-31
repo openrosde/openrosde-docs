@@ -164,7 +164,8 @@ Start it before any client of `rosbridge` drives a robot, name every action that
 
 :::warning
 
-**Everything on ROS 2 has run in simulation or with mock hardware only, and never on a real robot or a real device.**
+**No real robot has moved on ROS 2 yet.**
+The driver of the UR5e has read the state of a real arm and of its gripper, and a real RealSense D435i has run, while everything else on ROS 2 has run in simulation or with mock hardware only.
 Keep a person beside a real robot, with its emergency stop at hand, for its first motions on ROS 2.
 
 :::
