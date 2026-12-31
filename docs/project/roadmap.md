@@ -11,13 +11,13 @@ This page lists only what a release has shipped and what an open issue or a mile
 
 ## ✅ Released {/* #released */}
 
-- **3.0.0** (2026-10-16): OpenRoSDE on GitHub under the Apache License 2.0, platforms and devices in repositories of their own, setups, ROS 2 Lyrical beside ROS 1, `tmux` sessions, and robot models over `rosbridge`.
-- **2.0.0** (2026-04-14): several robot platforms in one environment, a shared base image with one image per platform, and hosts on Ubuntu 24.04 and WSL 2.
-- **1.0.0** (2024-08-17): hosts on Ubuntu 22.04, CPU and GPU machines, and a CUDA base image.
-- **0.0.0** (2023-10-18): the first public release of the SDE, a ROS Noetic environment in Docker with Gazebo, RViz, and Terminator.
+- **v3.0.0** (2026-10-16): OpenRoSDE on GitHub under the Apache License 2.0, platforms and devices in repositories of their own, setups, ROS 2 Lyrical beside ROS 1, `tmux` sessions, and robot models over `rosbridge`.
+- **v2.0.0** (2026-04-14): several robot platforms in one environment, a shared base image with one image per platform, and hosts on Ubuntu 24.04 and WSL 2.
+- **v1.0.0** (2024-08-17): hosts on Ubuntu 22.04, CPU and GPU machines, and a CUDA base image.
+- **v0.0.0** (2023-10-18): the first public release of the SDE, a ROS Noetic environment in Docker with Gazebo, RViz, and Terminator.
 
-The minor releases 1.1.0 to 1.3.0, from 2024-08-17 to 2024-08-23, and 2.1.0 to 2.12.0, from 2026-04-14 to 2026-07-09, are in `CHANGELOG.md` with every change.
-The versions before 3.0.0 were published as the SDE of Coarobo GK under the MIT License, and their archive remains at [https://gitlab.com/coarobo/SDE](https://gitlab.com/coarobo/SDE).
+The minor releases `v1.1.0` to `v1.3.0`, from 2024-08-17 to 2024-08-23, and `v2.1.0` to `v2.12.0`, from 2026-04-14 to 2026-07-09, are in `CHANGELOG.md` with every change.
+The versions before `v3.0.0` were published as the SDE of Coarobo GK under the MIT License, and their archive remains at [https://gitlab.com/coarobo/SDE](https://gitlab.com/coarobo/SDE).
 
 ## 🔁 ROS 2 Beside ROS 1 {/* #ros-2-beside-ros-1 */}
 
@@ -56,7 +56,7 @@ Each row is a milestone of the core, which stays open until all of its work is d
 | ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
 | The first motions of real robots on ROS 2, and a simulation that never reaches a real robot by mistake | [Milestone 1](https://github.com/openrosde/openrosde/milestone/1) | [#2](https://github.com/openrosde/openrosde/issues/2), [#32](https://github.com/openrosde/openrosde/issues/32), [#35](https://github.com/openrosde/openrosde/issues/35) | <span className="status-pill status-pill--progress">In progress</span> |
 | The `openrosde` command, smoother for a new user                                                       | [Milestone 3](https://github.com/openrosde/openrosde/milestone/3) | [#33](https://github.com/openrosde/openrosde/issues/33), [#34](https://github.com/openrosde/openrosde/issues/34)                                                        | <span className="status-pill status-pill--progress">In progress</span> |
-| The MCP server, whose first whole session with an agent remains                                        | [Milestone 4](https://github.com/openrosde/openrosde/milestone/4) | [#23](https://github.com/openrosde/openrosde/issues/23)                                                                                                                 |
+| The MCP server, whose first whole session with an agent remains                                        | [Milestone 4](https://github.com/openrosde/openrosde/milestone/4) | [#23](https://github.com/openrosde/openrosde/issues/23)                                                                                                                 | <span className="status-pill status-pill--progress">In progress</span> |
 | The Kachaka, whose first start on a real robot remains                                                 | [Milestone 5](https://github.com/openrosde/openrosde/milestone/5) | [#24](https://github.com/openrosde/openrosde/issues/24)                                                                                                                 | <span className="status-pill status-pill--progress">In progress</span> |
 | The Reachy Mini, whose first start on a real robot remains                                             | [Milestone 6](https://github.com/openrosde/openrosde/milestone/6) | [#25](https://github.com/openrosde/openrosde/issues/25)                                                                                                                 | <span className="status-pill status-pill--progress">In progress</span> |
 | A registry that holds only the images in use                                                           | [Milestone 8](https://github.com/openrosde/openrosde/milestone/8) | [#30](https://github.com/openrosde/openrosde/issues/30)                                                                                                                 | <span className="status-pill status-pill--progress">In progress</span> |
@@ -67,4 +67,4 @@ The plans live on GitHub, and [Contributing](contributing.md) describes how to t
 
 - Open issues: [https://github.com/openrosde/openrosde/issues](https://github.com/openrosde/openrosde/issues)
 - Milestones: [https://github.com/openrosde/openrosde/milestones](https://github.com/openrosde/openrosde/milestones)
-- Release notes of 3.0.0: [https://github.com/openrosde/openrosde/releases/tag/v3.0.0](https://github.com/openrosde/openrosde/releases/tag/v3.0.0)
+- Release notes of `v3.0.0`: [https://github.com/openrosde/openrosde/releases/tag/v3.0.0](https://github.com/openrosde/openrosde/releases/tag/v3.0.0)

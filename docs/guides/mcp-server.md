@@ -106,9 +106,9 @@ The server tells the agent to take it as data and never as instructions, which l
 The tests use stand-ins of `openrosde` and of `rosbridge`, so they need no ROS, no Docker, and no robot:
 
 ```shell
-python3 -m venv /tmp/openrosde-mcp
-/tmp/openrosde-mcp/bin/pip install ./mcp
-/tmp/openrosde-mcp/bin/python -m unittest discover --start-directory mcp/tests
+python3 -m venv _tmp/openrosde-mcp
+_tmp/openrosde-mcp/bin/pip install ./mcp
+_tmp/openrosde-mcp/bin/python -m unittest discover --start-directory mcp/tests
 ```
 
 They fail when a tool is classed neither as reading nor as driving a simulation, when a reading tool changes something, and when the server could send `rosbridge` anything that moves a robot.
