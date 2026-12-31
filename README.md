@@ -30,6 +30,7 @@ npm run typecheck  # type-check the configuration and the pages
 npm run copy-guides  # copy the guides of the core from ../openrosde into docs/
 npm run copy-silhouettes  # copy the silhouettes of the robots from ../.github into static/img/robots/
 npm run render-videos  # render the animations of the front page from video/ into static/video/
+npm run render-videos -- screenshots  # render the pictures of a session for the guides of the core into ../openrosde/docs/images/
 ```
 
 ## 📁 Structure
@@ -43,9 +44,11 @@ npm run render-videos  # render the animations of the front page from video/ int
 | `docs/`                             | Documentation, organized as Getting Started, Guides, Reference, and Project                    |
 | `sidebars.ts`                       | Documentation navigation                                                                       |
 | `scripts/copy-core-guides.mjs`      | Copy of the guides, tables, and diagram of the core into `docs/`, run by `npm run copy-guides` |
+| `scripts/record-session.py`         | Recording of a real session of the core into `video/session.json`, which the animation replays |
 | `static/img/`                       | Logo, the logo of OpenRoIS for the links to it, favicons, and social card                      |
 | `static/img/robots/`                | Silhouettes of the robots and devices, copied by `npm run copy-silhouettes`                    |
-| `video/`                            | Source of the animations of the front page, drawn from the silhouettes                         |
+| `static/img/guides/`                | Pictures of the guides, copied from the core by `npm run copy-guides`                          |
+| `video/`                            | Source of the animations of the front page, drawn from the silhouettes and from the recording  |
 | `static/video/`                     | Animations and their posters, rendered by `npm run render-videos`                              |
 | `static/CNAME`                      | Custom domain of GitHub Pages                                                                  |
 | `docusaurus.config.ts`              | Site configuration                                                                             |
@@ -72,6 +75,7 @@ The settings of the repository must select GitHub Actions as the source of GitHu
 - Keep `static/img/logo.svg` a copy of `profile/assets/openrosde-logo.svg` of [https://github.com/openrosde/.github](https://github.com/openrosde/.github), which holds the source of the logo.
 - Copy the silhouettes of the robots and devices with `npm run copy-silhouettes` from a checkout of the same repository, which holds their source and says how to draw a new one.
 - Render the animations again with `npm run render-videos` after a change of a silhouette, a command, a layout, or the dashboard that they show, since they must match the core as much as the text does.
+- Record the session again with `python3 scripts/record-session.py <core> <project>`, on a machine that runs a simulation, after a change of the dashboard, then render its animation and the screenshots of the guides.
 - Keep `static/img/openrois-logo.svg` a copy of `static/img/logo.svg` of [https://github.com/openrois/openrois-docs](https://github.com/openrois/openrois-docs).
 - Change `src/css/sibling.css` and `src/theme/Footer/Layout/index.tsx` in the same way in [https://github.com/openrois/openrois-docs](https://github.com/openrois/openrois-docs), which shares them word for word.
 

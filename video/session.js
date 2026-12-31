@@ -1,108 +1,194 @@
-// The animation of a session, where one key of the dashboard starts each launch file of the TurtleBot3 in simulation.
-// The rows, the states, and the marks are those of the dashboard, as 'docs/guides/command-line.md' describes it.
+// The animation of a session, where the keys of the dashboard start the launch files of the UR5e in simulation.
+// The terminal replays 'session.json', which 'scripts/record-session.py' records from a real session, and the arm beside it shows what each launch file adds.
 
-const HEIGHT = 1080;
-const SCENES = [{draw: drawSession, start: 0, end: 16}];
-const DURATION = 16;
-const POSTER_SECONDS = 12.6;
+const HEIGHT = 1200;
+const SCENES = [{draw: drawSession, start: 0, end: 23.5}];
+const DURATION = 23.5;
+const POSTER_SECONDS = 20.5;
 
 const COMMAND = 'bash ./RUN-TMUX-SESSION.bash';
 const GOOD = '#7FD6A4';
-const ROWS = [
-  {pane: 'robot.1', file: 'turtlebot3_bringup_default_gazebo.launch.py', start: 4.2},
-  {pane: 'robot.2', file: 'turtlebot3_rviz_default_gazebo.launch.xml', start: 6.6},
-  {pane: 'robot.3', file: 'turtlebot3_navigation_default_gazebo.launch.xml', start: 9},
-];
-// Moments when a person presses a key, 'j' for the next launch file and 'l' to start it as local.
-const KEYS = [{key: 'l', time: 4}, {key: 'j', time: 5.6}, {key: 'l', time: 6.4}, {key: 'j', time: 8}, {key: 'l', time: 8.8}];
-const TERMINAL = {x: 80, y: 290, width: 1160, height: 640};
-const WORLD = {x: 1290, y: 290, width: 550, height: 640};
-const SIZE = 25;
+const COLUMNS = 104;
+const ROWS = 34;
+const SIZE = 19.5;
 const ADVANCE = SIZE * 0.6;
+const LINE = 24.5;
+const TERMINAL = {x: 48, y: 236, width: COLUMNS * ADVANCE + 44, height: ROWS * LINE + 86};
+const WORLD = {x: 1348, y: 236, width: 524, height: 560};
+const KEYBOARD = {x: 1348, y: 826, width: 524, height: TERMINAL.height - 590};
 
-// Write a line of the terminal at a column and a row.
-function cell(column, row, content, options = {}) {
-  return text(TERMINAL.x + 34 + column * ADVANCE, TERMINAL.y + 118 + row * 46, SIZE, content, {mono: true, weight: 500, anchor: 'start', ...options});
+// Moments of the video and of the recording that belong together, where the time between two of them passes evenly, so that the wait for a launch file passes faster.
+const MOMENTS = [[2.4, 0], [4, 2.04], [6.4, 8.1], [6.6, 8.37], [7.2, 9.4], [9.6, 15.4], [9.8, 15.73], [10.4, 16.8], [13, 22.6], [13.2, 23.3], [16.2, 26.17], [16.9, 26.79], [18.2, 27.3], [18.2, 31.71], [23.5, 36]];
+const KEYS = [{key: 'l', time: 4}, {key: 'j', time: 6.6}, {key: 'l', time: 7.2}, {key: 'j', time: 9.8}, {key: 'l', time: 10.4}, {key: 'tab', time: 13.2}, {key: 'l', time: 16.2}, {key: 'tab', time: 18.2}];
+const [BRINGUP, RVIZ, MOVEIT, TELEOP] = [4.4, 7.7, 10.9, 16.7];
+
+// Moments of the recording that the guides show as a picture of the terminal alone, under the name of its file.
+const SCREENSHOTS = {'session-dashboard': 22.48, 'session-panes': 24.12};
+
+let recording = null;
+
+function readRecording(file) {
+  recording = file;
 }
 
-function formatSeconds(seconds) {
-  return `0:00:${String(Math.floor(seconds)).padStart(2, '0')}`;
+// Return the hexadecimal color of a number of the 256 colors of a terminal.
+function colorOf(number) {
+  const base = ['#171421', '#F66151', '#7FD6A4', '#E9AD0C', '#729FFF', '#C061CB', '#33C7DE', '#D0CFCC'];
+  const hex = (...parts) => `#${parts.map((part) => part.toString(16).padStart(2, '0')).join('')}`;
+  if (number < 16) {
+    return base[number % 8];
+  }
+  if (number > 231) {
+    return hex(...Array(3).fill(8 + (number - 232) * 10));
+  }
+  const levels = [0, 95, 135, 175, 215, 255];
+  return hex(levels[Math.floor((number - 16) / 36)], levels[Math.floor((number - 16) / 6) % 6], levels[(number - 16) % 6]);
 }
 
-function drawDashboard(time) {
-  const selected = KEYS.filter(({key, time: pressed}) => key === 'j' && time >= pressed).length;
-  const rows = ROWS.map(({pane, file, start}, index) => {
-    const isRunning = time >= start + 0.4;
-    const since = isRunning ? cell(30, 5 + index, formatSeconds(time - start - 0.4)) : '';
-    const flash = isRunning ? 1 - ramp(time, start + 0.4, start + 1.3) : 0;
-    return `<rect x="${TERMINAL.x + 18}" y="${TERMINAL.y + 118 + (5 + index) * 46 - 33}" width="${TERMINAL.width - 36}" height="46" rx="10" fill="${GOOD}" opacity="${0.22 * flash}"/>`
-      + cell(0, 5 + index, index === selected ? '&gt;' : '', {fill: ACCENT})
-      + cell(2, 5 + index, pane)
-      + cell(12, 5 + index, isRunning ? '▸ running' : '◌ waiting', {fill: isRunning ? GOOD : MUTED})
-      + since + cell(39, 5 + index, file.length > 33 ? `${file.slice(0, 32)}…` : file);
+// The quarters that each block character fills, from the top left to the bottom right, and the sides that each line character reaches: left, right, up, and down.
+const BLOCKS = {'█': '1111', '▀': '1100', '▄': '0011', '▌': '1010', '▐': '0101', '▖': '0010', '▗': '0001', '▘': '1000', '▝': '0100', '▙': '1011', '▛': '1110', '▜': '1101', '▟': '0111'};
+const LINES = {'─': [1, '1100'], '━': [2.4, '1100'], '│': [1, '0011'], '┃': [2.4, '0011'], '┳': [2.4, '1101'], '┻': [2.4, '1110'], '╋': [2.4, '1111']};
+
+// Draw a character that a font leaves gaps around or lacks, or return nothing for one that the font holds.
+function drawSymbol(character, x, y, color) {
+  const box = (left, top, width, height) => `<rect x="${(x + left).toFixed(2)}" y="${(y + top).toFixed(2)}" width="${width.toFixed(2)}" height="${height.toFixed(2)}" fill="${color}" shape-rendering="crispEdges"/>`;
+  const [middle, center] = [ADVANCE / 2, LINE / 2];
+  if (BLOCKS[character]) {
+    // Overlap the neighbors a little, so that no seam shows between them.
+    return [...BLOCKS[character]].map((isFilled, index) => (isFilled === '1' ? box((index % 2) * middle, Math.floor(index / 2) * center, middle + 0.3, center + 0.3) : '')).join('');
+  }
+  if (LINES[character]) {
+    const [weight, [left, right, up, down]] = LINES[character];
+    const [start, end] = [left === '1' ? 0 : middle - weight / 2, right === '1' ? ADVANCE + 0.3 : middle + weight / 2];
+    const [top, bottom] = [up === '1' ? 0 : center - weight / 2, down === '1' ? LINE + 0.3 : center + weight / 2];
+    return (left === '1' || right === '1' ? box(start, center - weight / 2, end - start, weight) : '') + (up === '1' || down === '1' ? box(middle - weight / 2, top, weight, bottom - top) : '');
+  }
+  if (character === '▸') {
+    return `<path d="M${x + 2} ${y + center - 5.5} L${x + 10.5} ${y + center} L${x + 2} ${y + center + 5.5} Z" fill="${color}"/>`;
+  }
+  if (character === '◌') {
+    return `<circle cx="${x + middle}" cy="${y + center}" r="4.6" fill="none" stroke="${color}" stroke-width="1.6" stroke-dasharray="1.6 2.01"/>`;
+  }
+  return '';
+}
+
+// Draw the lines of a screen of the recording from its top left corner.
+function drawScreen(numbers) {
+  const parts = [];
+  numbers.forEach((number, row) => {
+    let column = 0;
+    const y = row * LINE;
+    for (const [content, foreground, background, isBold] of recording.lines[number]) {
+      const isReversed = foreground === 'reverse';
+      const color = isReversed ? SURFACE : foreground === null ? INK : colorOf(foreground);
+      if (isReversed || background !== null) {
+        parts.push(`<rect x="${(column * ADVANCE).toFixed(2)}" y="${y}" width="${([...content].length * ADVANCE + 0.3).toFixed(2)}" height="${LINE + 0.3}" fill="${isReversed ? INK : colorOf(background)}" shape-rendering="crispEdges"/>`);
+      }
+      const letters = [...content].map((character, index) => {
+        const symbol = drawSymbol(character, (column + index) * ADVANCE, y, color);
+        parts.push(symbol);
+        return symbol ? ' ' : character;
+      }).join('');
+      if (letters.trim()) {
+        parts.push(text((column * ADVANCE).toFixed(2), y + LINE * 0.72, SIZE, letters.replace(/&/g, '&amp;').replace(/</g, '&lt;'), {mono: true, weight: isBold ? 700 : 400, anchor: 'start', fill: color}));
+      }
+      column += [...content].length;
+    }
   });
-  return `<rect x="${TERMINAL.x + 18}" y="${TERMINAL.y + 84}" width="${TERMINAL.width - 36}" height="48" rx="10" fill="#5E5FC2"/>`
-    + cell(1, 0, 'OpenRoSDE  turtlebot3-ros2 / default-gazebo', {weight: 700, fill: '#FFFFFF'})
-    + cell(60, 0, `up ${formatSeconds(time - 2.4)}`, {fill: '#FFFFFF'})
-    + cell(1, 1.15, 'ROS 2 Lyrical  domain 30  this machine only', {fill: MUTED})
-    + cell(1, 2.1, 'container running', {fill: MUTED})
-    + `<path d="M${TERMINAL.x + 34} ${TERMINAL.y + 243} H${TERMINAL.x + TERMINAL.width - 34}" stroke="${BORDER}" stroke-width="3"/>`
-    + cell(2, 4, 'PANE') + cell(12, 4, 'STATE') + cell(30, 4, 'SINCE') + cell(39, 4, 'LAUNCH FILE')
-    + rows.join('');
+  return parts.join('');
 }
 
-function drawKeys(time) {
-  return [{key: 'j', name: 'next'}, {key: 'l', name: 'start'}].map(({key, name}, index) => {
-    const pressed = Math.max(0, ...KEYS.filter((press) => press.key === key).map((press) => (time >= press.time ? 1 - ramp(time, press.time, press.time + 0.45) : 0)));
-    const x = TERMINAL.x + 34 + index * 250;
-    const y = TERMINAL.y + TERMINAL.height - 104 + 5 * pressed;
-    return `<rect x="${x}" y="${y}" width="66" height="66" rx="16" fill="${pressed > 0 ? ACCENT : '#1C1F3D'}" stroke="${BORDER}" stroke-width="4"/>`
-      + text(x + 33, y + 45, 34, key, {mono: true, weight: 500, fill: pressed > 0 ? '#111536' : INK})
-      + text(x + 88, y + 43, 32, name, {anchor: 'start', weight: 500, fill: MUTED});
+function screenAt(seconds) {
+  return recording.screens.filter(({time}) => time <= seconds + 0.001).at(-1) ?? recording.screens[0];
+}
+
+// Return the time of the recording that a time of the video shows.
+function recordedTime(time) {
+  const index = MOMENTS.findLastIndex(([start]) => time >= start);
+  const [start, recorded] = MOMENTS[index];
+  const [end, last] = MOMENTS[index + 1] ?? [start + 1, recorded];
+  return recorded + (last - recorded) * ramp(time, start, end);
+}
+
+function drawWindow({x, y, width, height}, name) {
+  return `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="26" fill="${SURFACE}" stroke="${BORDER}" stroke-width="3"/>`
+    + [0, 1, 2].map((dot) => `<circle cx="${x + 34 + dot * 26}" cy="${y + 34}" r="8" fill="${BORDER}"/>`).join('') + text(x + 118, y + 42, 23, name, {anchor: 'start', weight: 500, fill: MUTED});
+}
+
+function drawKeyboard(time) {
+  return [{key: 'j', cap: 'j', width: 62, name: 'Next launch file'}, {key: 'l', cap: 'l', width: 62, name: 'Start as local'}, {key: 'tab', cap: time < 17 ? 'Ctrl+b 1' : 'Ctrl+b 0', width: 172, name: 'Go to a tab'}].map(({key, cap, width, name}, index) => {
+    const pressed = Math.max(0, ...KEYS.filter((press) => press.key === key).map((press) => (time >= press.time - 0.12 ? 1 - ramp(time, press.time + 0.1, press.time + 0.6) : 0)));
+    const x = KEYBOARD.x + 34;
+    const y = KEYBOARD.y + 72 + index * 80 + 4 * pressed;
+    return `<rect x="${x}" y="${y}" width="${width}" height="60" rx="14" fill="${pressed > 0 ? ACCENT : '#1C1F3D'}" stroke="${BORDER}" stroke-width="3"/>`
+      + text(x + width / 2, y + 40, 28, cap, {mono: true, weight: 500, fill: pressed > 0 ? '#111536' : INK})
+      + text(x + 200, y + 40, 28, name, {anchor: 'start', weight: 500, fill: pressed > 0 ? INK : MUTED});
   }).join('');
+}
+
+// Return the angles of the arm between its two poses, from 0 to 1, and with the small circle that a person draws with the teleoperation.
+function poseAt(progress, circle = 0, phase = 0) {
+  const shoulder = -6 * progress + 5 * circle * Math.sin(phase);
+  const elbow = -44 * progress + 9 * circle * Math.cos(phase);
+  return {shoulder, elbow, wrist: 0, tool: -shoulder - elbow};
+}
+
+// Return where the tip of the tool stands in the silhouette for the angles of the arm.
+function tipAt(angles) {
+  let [x, y] = [188, 140];
+  for (let name = 'tool'; name; name = RIGS.ur5e.links[name].parent) {
+    const [pivotX, pivotY] = RIGS.ur5e.links[name].pivot;
+    const angle = (angles[name] * Math.PI) / 180;
+    [x, y] = [pivotX + (x - pivotX) * Math.cos(angle) - (y - pivotY) * Math.sin(angle), pivotY + (x - pivotX) * Math.sin(angle) + (y - pivotY) * Math.cos(angle)];
+  }
+  return [x, y];
+}
+
+function drawAxes(x, y, length, shown) {
+  return [[1, 0, '#F27A7A'], [0, -1, '#7FD6A4'], [-0.62, 0.55, '#729FFF']].map(([stepX, stepY, color]) => `<path d="M${x} ${y} l${stepX * length * shown} ${stepY * length * shown}" stroke="${color}" stroke-width="6" stroke-linecap="round"/>`).join('');
 }
 
 function drawWorld(time) {
   const lines = [];
   for (let line = -6; line <= 6; line += 1) {
-    lines.push(`M${275 + line * 24} 300 L${275 + line * 43} 610`);
+    lines.push(`M${262 + line * 26} 396 L${262 + line * 41} 540`);
   }
-  for (const y of [300, 340, 392, 462, 550, 610]) {
-    const half = 6 * (24 + (19 * (y - 300)) / 310);
-    lines.push(`M${275 - half} ${y} H${275 + half}`);
+  for (const y of [396, 418, 449, 489, 540]) {
+    const half = 6 * (26 + (15 * (y - 396)) / 144);
+    lines.push(`M${262 - half} ${y} H${262 + half}`);
   }
-  const [bringup, rviz, navigation] = ROWS.map(({start}) => start + 0.4);
-  const spawned = ramp(time, bringup, bringup + 0.5);
-  const scanned = ramp(time, rviz, rviz + 0.5);
-  const target = ramp(time, navigation, navigation + 0.4);
-  const driven = smooth(ramp(time, navigation + 0.7, navigation + 3.1));
-  const arrived = ramp(time, navigation + 3.1, navigation + 3.5);
-  const x = 175 + 190 * driven;
-  const y = 540 - 100 * driven;
-  const scale = 0.8 - 0.16 * driven;
-  const beams = Array.from({length: 13}, (_, index) => {
-    const angle = Math.PI * (index / 12) + 0.05 * wave(time, 1.4);
-    const length = (150 + 40 * wave(time, 2.2, index / 5)) * scanned;
-    return `M${x} ${y - 100 * scale} L${x - Math.cos(angle) * length} ${y - 100 * scale - Math.sin(angle) * length}`;
-  });
-  const flag = target > 0 ? `<g transform="translate(365 ${440 - 70 * (1 - settle(target))})" opacity="${target * (1 - arrived)}"><path d="M0 0 V-120" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M4 -120 L74 -96 L4 -70 Z" fill="${ACCENT}"/></g><ellipse cx="365" cy="442" rx="${46 + 5 * wave(time, 1)}" ry="13" fill="none" stroke="${ACCENT}" stroke-width="5" opacity="${target}"/>` : '';
-  const check = arrived > 0 ? group(`<circle r="34" fill="${GOOD}"/><path d="M-15 1 L-4 12 L16 -10" fill="none" stroke="#111536" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`, {x: 365, y: 250, scale: settle(arrived)}) : '';
+  const scale = 1.6;
+  const ground = {x: 232, y: 490};
+  const place = ([x, y]) => [ground.x + (x - 128) * scale, ground.y + (y - 228) * scale];
+  const spawned = ramp(time, BRINGUP, BRINGUP + 0.5);
+  const framed = smooth(ramp(time, RVIZ, RVIZ + 0.6));
+  const planned = smooth(ramp(time, MOVEIT, MOVEIT + 0.7));
+  const progress = smooth(ramp(time, MOVEIT + 0.9, MOVEIT + 2.5)) - smooth(ramp(time, MOVEIT + 3.3, MOVEIT + 4.9));
+  const steered = smooth(ramp(time, TELEOP, TELEOP + 0.7));
+  const angles = poseAt(progress + 0.35 * steered, steered, 2.4 * (time - TELEOP));
+  const path = Array.from({length: 41}, (_, index) => place(tipAt(poseAt((index / 40) * planned))).map((value) => value.toFixed(1)).join(' '));
+  const [goalX, goalY] = place(tipAt(poseAt(1)));
+  const [tipX, tipY] = place(tipAt(angles));
+  const goal = planned > 0 ? `<g opacity="${1 - steered}"><path d="M${path.join(' L')}" fill="none" stroke="${ACCENT}" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 13"/><circle cx="${goalX}" cy="${goalY}" r="${(15 + 3 * wave(time, 1)) * planned}" fill="none" stroke="${ACCENT}" stroke-width="5"/></g>` : '';
+  const arrows = steered > 0 ? [0, 90, 180, 270].map((angle) => `<path transform="translate(${tipX} ${tipY}) rotate(${angle})" d="M30 0 H54 M45 -9 L55 0 L45 9" fill="none" stroke="${ACCENT}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="${steered}"/>`).join('') : '';
   return `<g transform="translate(${WORLD.x} ${WORLD.y})"><path d="${lines.join(' ')}" stroke="${PRIMARY}" stroke-opacity="0.35" stroke-width="3" fill="none"/>`
-    + `<path d="${beams.join(' ')}" stroke="${ACCENT}" stroke-opacity="${0.5 * scanned}" stroke-width="3" stroke-linecap="round" fill="none"/>`
-    + flag
-    + (spawned > 0 ? group(robotStanding('turtlebot3', x, y, scale * Math.max(0.01, settle(spawned))), {opacity: clamp(spawned * 2)}) : '')
-    + check + '</g>';
+    + (spawned > 0 ? robot('ur5e', time, ground.x, ground.y, scale * Math.max(0.01, settle(spawned)), clamp(spawned * 2), angles) : '')
+    + goal + (framed > 0 ? drawAxes(...place([108, 226]), 64, framed) + drawAxes(tipX, tipY, 42 * (1 - 0.35 * steered), framed) : '') + arrows + '</g>';
 }
 
 function drawSession(time) {
   const shown = smooth(ramp(time, 0.2, 0.8));
-  const window = ({x, y, width, height}, name) => `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="30" fill="${SURFACE}" stroke="${BORDER}" stroke-width="4"/>`
-    + [0, 1, 2].map((dot) => `<circle cx="${x + 40 + dot * 30}" cy="${y + 40}" r="9" fill="${BORDER}"/>`).join('') + text(x + 140, y + 50, 26, name, {anchor: 'start', weight: 500, fill: MUTED});
   const letters = COMMAND.slice(0, Math.ceil(ramp(time, 0.9, 2) * COMMAND.length));
-  const isOpen = time >= 2.4;
-  const cursor = `<rect x="${TERMINAL.x + 34 + (letters.length + 2) * ADVANCE + 3}" y="${TERMINAL.y + 95}" width="13" height="29" fill="${ACCENT}"/>`;
-  const caption = ['One command opens the session', 'One key starts each launch file', 'The robot is ready'][time < 3.4 ? 0 : time < 13 ? 1 : 2];
-  const since = time < 3.4 ? time - 0.1 : time < 13 ? time - 3.4 : time - 13;
-  return text(WIDTH / 2, 185, 84, caption, {weight: 700, opacity: smooth(ramp(since, 0, 0.4))})
-    + group(window(TERMINAL, 'Dashboard') + window(WORLD, 'Simulation') + (isOpen ? drawDashboard(time) + drawKeys(time) : cell(0, 0, `$ ${letters}`) + cursor) + drawWorld(time), {opacity: shown});
+  const prompt = text(0, LINE * 0.72, SIZE, `$ ${letters}`, {mono: true, weight: 500, anchor: 'start'}) + `<rect x="${(letters.length + 2) * ADVANCE + 2}" y="2" width="10" height="${LINE - 4}" fill="${ACCENT}"/>`;
+  const captions = [[0.1, 'One command opens the session'], [3.4, 'One key starts each launch file'], [13.2, 'Each launch file has its own pane'], [18.2, 'The robot is ready']];
+  const [since, caption] = captions.filter(([start]) => time >= start).at(-1) ?? captions[0];
+  return text(WIDTH / 2, 150, 84, caption, {weight: 700, opacity: smooth(ramp(time, since, since + 0.4))})
+    + group(drawWindow(TERMINAL, 'Terminal') + drawWindow(WORLD, 'Simulation') + drawWindow(KEYBOARD, 'Keys') + drawKeyboard(time) + drawWorld(time)
+      + group(time >= 2.4 ? drawScreen(screenAt(recordedTime(time)).lines) : prompt, {x: TERMINAL.x + 22, y: TERMINAL.y + 62}), {opacity: shown});
+}
+
+// Draw the terminal alone at a time of the recording, on a transparent background.
+function drawScreenshot(seconds) {
+  const margin = 2;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${TERMINAL.width + 2 * margin}" height="${TERMINAL.height + 2 * margin}" viewBox="${TERMINAL.x - margin} ${TERMINAL.y - margin} ${TERMINAL.width + 2 * margin} ${TERMINAL.height + 2 * margin}">${drawWindow(TERMINAL, 'Terminal')}${group(drawScreen(screenAt(seconds).lines), {x: TERMINAL.x + 22, y: TERMINAL.y + 62})}</svg>`;
 }

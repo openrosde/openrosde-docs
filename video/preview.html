@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <title>OpenRoSDE Animations</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=block">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=block">
     <style>
       body { margin: 0; background: #0b0c1a; }
       svg { display: block; }
@@ -20,10 +20,11 @@
       const play = async () => {
         const files = await Promise.all(['cobotta', 'fetch', 'hsr', 'kachaka', 'reachy-mini', 'sciurus17', 'spacenav', 'turtlebot3', 'ur5e'].map(async (name) => [name, await (await fetch(`../static/img/robots/${name}.svg`)).text()]));
         readSilhouettes(Object.fromEntries(files));
+        if (typeof readRecording === 'function') { readRecording(await (await fetch('session.json')).json()); }
         const frame = (now) => { show((now / 1000) % DURATION); requestAnimationFrame(frame); };
         requestAnimationFrame(frame);
       };
-      // The renderer opens the file itself, hands over the silhouettes, and calls 'show' for each frame.
+      // The renderer opens the file itself, hands over the silhouettes and the recording, and calls 'show' for each frame.
       if (location.protocol !== 'file:') { play(); }
     </script>
   </body>

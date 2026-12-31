@@ -1,10 +1,13 @@
-// Render the animations of the front page, from 'video/' into 'static/video/'.
+// Render the animations of the front page, from 'video/' into 'static/video/', or the screenshots of the guides.
 //
 // Usage: npm run render-videos [-- <animation> [<seconds> ...]]
+//        npm run render-videos -- screenshots [<core>]
 //
 // <animation>: 'introduction' or 'session', named as its file of 'video/'.
 //              Default value is both, one after the other.
 // <seconds>: Moments to render as pictures into 'video/frames/' alone, to check a scene without rendering the video.
+// <core>: Path to a checkout of https://github.com/openrosde/openrosde, whose guides show the terminal of the animation 'session' as pictures of 'docs/images/', which 'npm run copy-guides' copies here.
+//         Default value is '../openrosde', beside this repository.
 //
 // It needs Google Chrome, or the browser that 'CHROME' names, 'ffmpeg', 'cwebp' of https://developers.google.com/speed/webp, Node.js 22 or later, and the network for the fonts.
 
@@ -18,6 +21,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const [animation, ...seconds] = process.argv.slice(2);
 const animations = animation ? [animation] : ['introduction', 'session'];
 const moments = seconds.map(Number);
+const SCREENSHOT_WIDTH = 3840;
 const FRAMES_PER_SECOND = 30;
 const PAGES = 4;
 const chrome = [process.env.CHROME, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium', 'C:/Program Files/Google/Chrome/Application/chrome.exe'].find((path) => path && existsSync(path));
@@ -84,7 +88,10 @@ async function openPage(name) {
   await loaded;
   const silhouettes = Object.fromEntries(readdirSync(join(root, 'static/img/robots')).filter((file) => file.endsWith('.svg')).map((file) => [file.replace('.svg', ''), readFileSync(join(root, 'static/img/robots', file), 'utf8')]));
   await evaluate(`readSilhouettes(${JSON.stringify(silhouettes)})`);
-  const hasFonts = await evaluate("Promise.all(['500 40px Inter', '600 40px Inter', '700 40px Inter', '500 40px \"JetBrains Mono\"'].map((font) => document.fonts.load(font))).then((fonts) => fonts.every((faces) => faces.length > 0))");
+  if (name === 'session') {
+    await evaluate(`readRecording(${readFileSync(join(root, 'video/session.json'), 'utf8')})`);
+  }
+  const hasFonts = await evaluate("Promise.all(['500 40px Inter', '600 40px Inter', '700 40px Inter', '400 40px \"JetBrains Mono\"', '500 40px \"JetBrains Mono\"', '700 40px \"JetBrains Mono\"'].map((font) => document.fonts.load(font))).then((fonts) => fonts.every((faces) => faces.length > 0))");
   if (!hasFonts) {
     throw new Error('The fonts of the website did not load.');
   }
@@ -97,6 +104,21 @@ async function openPage(name) {
       await evaluate(`show(${seconds})`);
       const {data} = await send('Page.captureScreenshot', {format: 'png'});
       writeFileSync(file, Buffer.from(data, 'base64'));
+    },
+    // Save each screenshot of the animation under its name, in its own size.
+    async saveScreenshots(folder) {
+      const screenshots = await evaluate('SCREENSHOTS');
+      await evaluate("document.body.style.background = 'transparent'");
+      await send('Emulation.setDefaultBackgroundColorOverride', {color: {r: 0, g: 0, b: 0, a: 0}});
+      for (const [screenshot, moment] of Object.entries(screenshots)) {
+        const [pictureWidth, pictureHeight] = await evaluate(`picture.innerHTML = drawScreenshot(${moment}), [picture.firstChild.width.baseVal.value, picture.firstChild.height.baseVal.value]`);
+        await send('Emulation.setDeviceMetricsOverride', {width: Math.ceil(pictureWidth), height: Math.ceil(pictureHeight), deviceScaleFactor: SCREENSHOT_WIDTH / Math.ceil(pictureWidth), mobile: false});
+        const {data} = await send('Page.captureScreenshot', {format: 'png'});
+        const file = join(workDir, `${screenshot}.png`);
+        writeFileSync(file, Buffer.from(data, 'base64'));
+        run('cwebp', '-quiet', '-lossless', '-z', '9', file, '-o', join(folder, `${screenshot}.webp`));
+        console.log(`Rendered '${screenshot}.webp' into '${folder}'.`);
+      }
     },
   };
 }
@@ -144,7 +166,12 @@ async function renderPictures(name) {
 }
 
 try {
-  for (const name of animations) {
+  if (animation === 'screenshots') {
+    const folder = join(seconds[0] ?? join(root, '../openrosde'), 'docs/images');
+    mkdirSync(folder, {recursive: true});
+    await (await openPage('session')).saveScreenshots(folder);
+  }
+  for (const name of animation === 'screenshots' ? [] : animations) {
     await (moments.length > 0 ? renderPictures(name) : renderVideo(name));
   }
 } finally {

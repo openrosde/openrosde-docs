@@ -21,7 +21,7 @@ const wave = (time, period, phase = 0) => Math.sin(2 * Math.PI * (time / period 
 
 function text(x, y, size, content, {fill = INK, weight = 600, anchor = 'middle', mono = false, opacity = 1} = {}) {
   const family = mono ? "'JetBrains Mono', monospace" : 'Inter, sans-serif';
-  return `<text x="${x}" y="${y}" font-family="${family}" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}" opacity="${opacity}" xml:space="preserve"${mono ? '' : ' letter-spacing="-0.02em"'}>${content}</text>`;
+  return `<text x="${x}" y="${y}" font-family="${family}" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}" opacity="${opacity}" xml:space="preserve"${mono ? ' style="font-variant-ligatures: none"' : ' letter-spacing="-0.02em"'}>${content}</text>`;
 }
 
 function group(content, {x = 0, y = 0, scale = 1, opacity = 1} = {}) {
@@ -109,22 +109,17 @@ function drawShape(shape, link, rig, angles) {
   return transform ? `<g transform="${transform}">${shape}</g>` : shape;
 }
 
-// Draw a robot that stands on the ground at 'x' and 'y'.
-function robot(name, time, x, y, scale, opacity = 1) {
+// Draw a robot that stands on the ground at 'x' and 'y', with the angles of its joints given, or else moving them by itself.
+function robot(name, time, x, y, scale, opacity = 1, angles = null) {
   const rig = RIGS[name] ?? {links: {}, shapes: [], pose: () => ({})};
   const content = shapesOfRobots[name].map((shape, index) => {
     const link = rig.shapes[index];
     if (typeof shape === 'string') {
-      return drawShape(shape, link, rig, rig.pose(time));
+      return drawShape(shape, link, rig, angles ?? rig.pose(time));
     }
     return `<g transform="${shape.transform}">${shape.shapes.map((part, part_index) => drawShape(part, link?.[part_index], rig, rig.pose(time, 'mirrored'))).join('')}</g>`;
   });
   return group(`<ellipse cx="128" cy="230" rx="96" ry="7" fill="#000000" opacity="0.28"/>${content.join('')}`, {x: x + ((DRIVES[name] ?? 0) * wave(time, 3) - 128) * scale, y: y - 228 * scale, scale, opacity});
-}
-
-// Draw a robot that keeps its place and its joints still, for an animation that moves it itself.
-function robotStanding(name, x, y, scale) {
-  return robot(name, 0, x, y, scale);
 }
 
 // Draw the whole picture at a time in seconds.
