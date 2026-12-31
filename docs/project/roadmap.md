@@ -11,6 +11,7 @@ This page lists only what a release has shipped and what an open issue or a mile
 
 ## ✅ Released {/* #released */}
 
+- **v4.0.0** (2026-12-31): ROS 2 on every device and on every robot but the Fetch, as an experiment beside ROS 1, a dashboard in every `tmux` session, the `openrosde` command, and an MCP server for AI agents.
 - **v3.1.0** (2026-12-31): the first versions of the robots and devices in their own repositories, which carry the first two numbers of the core that they go with.
 - **v3.0.0** (2026-10-16): OpenRoSDE on GitHub under the Apache License 2.0, platforms and devices in repositories of their own, setups, ROS 2 Lyrical beside ROS 1, `tmux` sessions, and robot models over `rosbridge`.
 - **v2.0.0** (2026-04-14): several robot platforms in one environment, a shared base image with one image per platform, and hosts on Ubuntu 24.04 and WSL 2.
@@ -68,4 +69,4 @@ The plans live on GitHub, and [Contributing](contributing.md) describes how to t
 
 - Open issues: [https://github.com/openrosde/openrosde/issues](https://github.com/openrosde/openrosde/issues)
 - Milestones: [https://github.com/openrosde/openrosde/milestones](https://github.com/openrosde/openrosde/milestones)
-- Release notes of `v3.1.0`: [https://github.com/openrosde/openrosde/releases/tag/v3.1.0](https://github.com/openrosde/openrosde/releases/tag/v3.1.0)
+- Release notes of `v4.0.0`: [https://github.com/openrosde/openrosde/releases/tag/v4.0.0](https://github.com/openrosde/openrosde/releases/tag/v4.0.0)
