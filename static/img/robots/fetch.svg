@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none" role="img" aria-label="Silhouette of the Fetch">
+  <defs>
+    <linearGradient id="fetch-back" x1="-96" y1="-48" x2="352" y2="304" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#D9D9D9"/>
+      <stop offset="0.5" stop-color="#5E5FC2"/>
+      <stop offset="1" stop-color="#D9D9D9"/>
+    </linearGradient>
+    <linearGradient id="fetch-front" x1="16" y1="16" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#729FFF"/>
+      <stop offset="0.5" stop-color="#5E5FC2"/>
+      <stop offset="1" stop-color="#729FFF"/>
+    </linearGradient>
+    <linearGradient id="fetch-over" x1="16" y1="16" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0.1" stop-color="#99C5FF"/>
+      <stop offset="0.5" stop-color="#8092F0"/>
+      <stop offset="0.9" stop-color="#99C5FF"/>
+    </linearGradient>
+  </defs>
+  <rect x="66" y="66" width="40" height="124" rx="14" fill="url(#fetch-back)"/>
+  <path d="M34 208 C34 186 46 176 66 176 H128 C150 176 160 188 160 208 V214 C160 220 156 224 150 224 H44 C38 224 34 220 34 214 Z" fill="url(#fetch-front)"/>
+  <rect x="46" y="200" width="102" height="7" rx="3.5" fill="#2B2C6B"/>
+  <rect x="76" y="48" width="22" height="28" rx="8" fill="url(#fetch-front)"/>
+  <path d="M62 26 H122 C132 26 138 32 138 40 C138 48 132 54 122 54 H62 C54 54 48 48 48 40 C48 32 54 26 62 26 Z" fill="url(#fetch-over)"/>
+  <rect x="112" y="34" width="18" height="12" rx="5" fill="#2B2C6B"/>
+  <path d="M104 112 L146 96" fill="none" stroke="url(#fetch-front)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M146 96 L176 134" fill="none" stroke="url(#fetch-over)" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M176 134 L206 116" fill="none" stroke="url(#fetch-front)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="104" cy="112" r="16" fill="url(#fetch-over)"/>
+  <circle cx="146" cy="96" r="8" fill="url(#fetch-front)"/>
+  <circle cx="176" cy="134" r="7" fill="url(#fetch-back)"/>
+  <path d="M204 102 L218 96 Q222 95 224 99 L227 106 L242 100 L245 108 L226 117 L230 126 L247 119 L250 127 L232 136 Q227 138 224 133 L212 126 Z" fill="url(#fetch-back)"/>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none" role="img" aria-label="Silhouette of the OnRobot RG2 and RG6">
+  <defs>
+    <linearGradient id="onrobot-back" x1="-96" y1="-48" x2="352" y2="304" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#D9D9D9"/>
+      <stop offset="0.5" stop-color="#5E5FC2"/>
+      <stop offset="1" stop-color="#D9D9D9"/>
+    </linearGradient>
+    <linearGradient id="onrobot-front" x1="16" y1="16" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#729FFF"/>
+      <stop offset="0.5" stop-color="#5E5FC2"/>
+      <stop offset="1" stop-color="#729FFF"/>
+    </linearGradient>
+    <linearGradient id="onrobot-over" x1="16" y1="16" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0.1" stop-color="#99C5FF"/>
+      <stop offset="0.5" stop-color="#8092F0"/>
+      <stop offset="0.9" stop-color="#99C5FF"/>
+    </linearGradient>
+  </defs>
+  <path d="M100 112 L58 152" fill="none" stroke="url(#onrobot-back)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M112 128 L74 166" fill="none" stroke="url(#onrobot-over)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M48 146 L72 146 C78 146 80 150 80 156 L88 222 C88 226 86 228 82 228 H72 C68 228 66 226 65 222 L46 156 C44 150 44 146 48 146 Z" fill="url(#onrobot-front)"/>
+  <circle cx="102" cy="112" r="5" fill="#FFFFFF"/>
+  <circle cx="60" cy="154" r="5" fill="#FFFFFF"/>
+  <g transform="matrix(-1 0 0 1 256 0)">
+    <path d="M100 112 L58 152" fill="none" stroke="url(#onrobot-back)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M112 128 L74 166" fill="none" stroke="url(#onrobot-over)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M48 146 L72 146 C78 146 80 150 80 156 L88 222 C88 226 86 228 82 228 H72 C68 228 66 226 65 222 L46 156 C44 150 44 146 48 146 Z" fill="url(#onrobot-front)"/>
+    <circle cx="102" cy="112" r="5" fill="#FFFFFF"/>
+    <circle cx="60" cy="154" r="5" fill="#FFFFFF"/>
+  </g>
+  <rect x="98" y="20" width="60" height="14" rx="6" fill="url(#onrobot-back)"/>
+  <rect x="106" y="32" width="44" height="16" rx="5" fill="url(#onrobot-front)"/>
+  <path d="M92 58 C92 50 97 46 104 46 H152 C159 46 164 50 164 58 V120 C164 132 156 140 144 140 H112 C100 140 92 132 92 120 Z" fill="url(#onrobot-over)"/>
+  <rect x="108" y="62" width="40" height="8" rx="4" fill="url(#onrobot-front)"/>
+  <circle cx="128" cy="92" r="9" fill="url(#onrobot-front)"/>
+</svg>

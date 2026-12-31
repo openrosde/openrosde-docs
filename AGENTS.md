@@ -15,7 +15,7 @@ Another section of this file can add to these rules or name an exception, and th
 ### Permission & Review
 
 - Ask the person you work for before every `git add`, `git commit`, `git push`, `git merge`, `git rebase`, `git reset`, and branch deletion, and show the diff first.
-- Ask before opening, editing, closing, or merging an issue or a pull request, and before publishing a tag or a release, since everything here is public.
+- Ask before opening, editing, closing, or merging an issue or a pull request, before publishing a tag or a release, and before raising a version, since everything here is public.
 - Treat a permission as given for one change only, never for the next one, and never a finished task as permission to commit it.
 - Leave every change in the working tree until a person has reviewed it, then summarize what changed and propose the commit message.
 - Check `git status` and the current branch before starting, and ask before switching branches in a working tree that holds changes you did not make.
@@ -31,8 +31,9 @@ Another section of this file can add to these rules or name an exception, and th
 ### Branches & Commits
 
 - Land every change on `dev`, through a pull request from a branch of its own that starts from the latest `dev` of the remote.
-- Leave `main` to the maintainers, since it holds the released or published state, and `dev` reaches it only through a pull request that a maintainer asks for, such as the one of a release.
+- Leave `main` to the maintainers, since it is the default branch and holds only what is released or published, and `dev` reaches it only through a pull request that a maintainer asks for, such as the one of a release.
 - Never push to `dev` or `main`, which change only through pull requests, since GitHub does not stop the account of a maintainer.
+- Never delete `main` or `dev`, the two permanent branches of every repository.
 - Never force push to `dev` or `main`, and never rewrite published history.
 - Write a commit message as a [Conventional Commit](https://www.conventionalcommits.org/en/v1.0.0/), `type: subject` or `type(scope): subject`, with one of the types `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, or `revert`, and an imperative, lowercase subject with no final period.
 - Mark a breaking change with `!` after the type and a `BREAKING CHANGE:` footer.
@@ -47,7 +48,7 @@ Another section of this file can add to these rules or name an exception, and th
 
 - Read the Shared Workflow before opening a pull request or an issue, in `CONTRIBUTING.md` of this repository, or, where it holds none, in the default of the organization, at https://github.com/openrosde/.github/blob/main/CONTRIBUTING.md.
 - Title a pull request as a Conventional Commit, and describe it with the sections Summary, Changes, Testing, Related, and Changelog.
-- Add one line under `## [Unreleased]` of `CHANGELOG.md` in a repository that keeps one, in the format of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and write `None` under Changelog in one that keeps none.
+- Add one line under `## [Unreleased]` of `CHANGELOG.md` in a repository that keeps one, in the format of [Keep a Changelog 2.0.0](https://keepachangelog.com/en/2.0.0/), and write `None` under Changelog in one that keeps none.
 - Title an issue with a plain descriptive sentence, never in the format of a commit, and categorize it with the labels of the repository.
 - Describe an issue with the sections Context, Decisions, Tasks, Outcome, and Related, leaving out those that do not apply.
 
@@ -61,6 +62,8 @@ Another section of this file can add to these rules or name an exception, and th
 
 - Change only what was asked, match the style of the file, and never reflow or reformat a line that the change does not touch.
 - Make a script safe to run twice, and guard every step that deletes or overwrites something.
+- Keep every working file, such as a script, a download, a log, or a draft, in the folder `_tmp/` at the root of the repository, which Git ignores, and never in `/tmp`, in another folder outside the repository, or in the scratch folder that an agent proposes, since a restart of the computer can erase them.
+- Empty `_tmp/` once its content has served, and move out first whatever is worth keeping.
 - Run the checks of the repository before reporting a change as done, and say plainly what was not checked.
 - Never invent a fact, a version, a path, a link, or a citation.
 - Update the documentation in the same change as the behavior it describes.
@@ -84,7 +87,7 @@ Another section of this file can add to these rules or name an exception, and th
 ## Content Rules
 
 - Follow the Writing Guidelines of `README.md`.
-- Change a guide in the core first, in the document that the Directory Structure page maps to it, then carry the change here.
+- Change a guide in the core first, in the document that the Directory Structure page maps to it, then copy it here with `npm run copy-guides`.
 - Leave the Shared Workflow of `docs/project/contributing.md` to `scripts/copy-shared-rules.bash` of the core, which writes it between the MDX comments `{/* shared-workflow:start */}` and `{/* shared-workflow:end */}`, since the site reads no HTML comment.
 - Change `src/css/sibling.css` and `src/theme/Footer/Layout/index.tsx` only together with the same files of https://github.com/openrois/openrois-docs, which another maintainer looks after, so ask first.
 - Never edit `build/` or `.docusaurus/`, which the build writes.

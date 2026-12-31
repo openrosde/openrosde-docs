@@ -33,12 +33,16 @@ This ensures that all the contributors work in the exact same software environme
     sudo reboot
     ```
 
-2. Clone a robot platform into `extensions/`, then switch to it (the default `.env` selects `turtlebot3`):
+    Go back into `openrosde/` after the reboot, since every command below runs from there.
+
+2. Clone a robot platform into `extensions/`, then switch to it (the default `.env` selects `turtlebot3-ros1`):
 
     ```shell
     git clone https://github.com/openrosde/openrosde-platform-turtlebot3.git extensions/openrosde-platform-turtlebot3
-    bash ./SWITCH-ROBOT-PLATFORM.bash turtlebot3
+    bash ./SWITCH-ROBOT-PLATFORM.bash turtlebot3-ros1
     ```
+
+    For the same robot on ROS 2, in simulation alone so far, switch to `turtlebot3-ros2` instead.
 
 3. Build the Docker image:
 
@@ -64,9 +68,8 @@ This ensures that all the contributors work in the exact same software environme
     bash ./RUN-TMUX-SESSION.bash
     ```
 
-    The session opens its tabs in the same standard order on every platform, `robot`, `extra`, `tools`, `user`, and `host`, and leaves out a tab with no pane.
-    Its first pane shows how to use its tabs and panes, which `openrosde-help` prints again in any shell of the container.
-    The Terminator layout of earlier releases still opens with `bash ./RUN-TERMINATOR-TERMINAL.bash`, until [#3](https://github.com/openrosde/openrosde/issues/3) removes it.
+    The session opens its dashboard, which shows the state of every launch file, then its tabs in the same standard order on every platform, `robot`, `extra`, `tools`, `user`, and `host`, and leaves out a tab with no pane.
+    The first pane of the tab `Robot` shows how to use its tabs and panes, which `openrosde-help` prints again in any shell of the container.
 
 :::note
 

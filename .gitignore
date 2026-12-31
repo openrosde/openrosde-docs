@@ -1,3 +1,6 @@
+# Working files of a person or an agent, such as scripts, downloads, logs, and drafts
+/_tmp
+
 # Dependencies
 /node_modules
 
@@ -7,6 +10,9 @@
 # Generated files
 .docusaurus
 .cache-loader
+
+# Pictures of 'npm run render-videos -- <animation> <seconds>'
+/video/frames
 
 # Misc
 .DS_Store

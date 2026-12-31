@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none" role="img" aria-label="Silhouette of the 3Dconnexion SpaceMouse">
+  <defs>
+    <linearGradient id="spacenav-back" x1="-96" y1="-48" x2="352" y2="304" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#D9D9D9"/>
+      <stop offset="0.5" stop-color="#5E5FC2"/>
+      <stop offset="1" stop-color="#D9D9D9"/>
+    </linearGradient>
+    <linearGradient id="spacenav-front" x1="16" y1="16" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#729FFF"/>
+      <stop offset="0.5" stop-color="#5E5FC2"/>
+      <stop offset="1" stop-color="#729FFF"/>
+    </linearGradient>
+    <linearGradient id="spacenav-over" x1="16" y1="16" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0.1" stop-color="#99C5FF"/>
+      <stop offset="0.5" stop-color="#8092F0"/>
+      <stop offset="0.9" stop-color="#99C5FF"/>
+    </linearGradient>
+  </defs>
+  <path d="M44 206 C44 192 58 184 76 184 H180 C198 184 212 192 212 206 V214 C212 223 206 228 196 228 H60 C50 228 44 223 44 214 Z" fill="url(#spacenav-front)"/>
+  <rect x="78" y="172" width="100" height="16" rx="8" fill="url(#spacenav-back)"/>
+  <rect x="86" y="164" width="84" height="10" rx="5" fill="url(#spacenav-over)"/>
+  <path d="M72 104 C72 94 80 88 92 88 H164 C176 88 184 94 184 104 C184 118 174 124 174 138 C174 150 178 154 178 160 C178 166 174 168 168 168 H88 C82 168 78 166 78 160 C78 154 82 150 82 138 C82 124 72 118 72 104 Z" fill="url(#spacenav-front)"/>
+  <ellipse cx="128" cy="98" rx="50" ry="9" fill="url(#spacenav-over)"/>
+  <path d="M128 22 L146 44 H134 V66 H122 V44 H110 Z" fill="url(#spacenav-back)"/>
+  <path d="M22 128 L44 110 V122 H60 V134 H44 V146 Z" fill="url(#spacenav-back)"/>
+  <path d="M234 128 L212 110 V122 H196 V134 H212 V146 Z" fill="url(#spacenav-back)"/>
+</svg>
