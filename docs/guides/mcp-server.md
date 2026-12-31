@@ -9,6 +9,13 @@ description: Let an AI agent observe a robot and drive its simulation through a 
 `openrosde-mcp` lets an AI agent observe a robot and drive a simulation, through the [Model Context Protocol](https://modelcontextprotocol.io/) (MCP).
 It is a small Python server in `mcp/` over the command [`openrosde`](command-line.md), which keeps every rule, and over the reading side of `rosbridge`.
 
+:::note
+
+**The server is experimental.**
+Its tools pass their tests, and no agent has driven a whole session with it yet.
+
+:::
+
 :::warning
 
 The server is no security boundary for an agent that also has a terminal on the same computer, since such an agent can start anything by itself.
@@ -99,9 +106,9 @@ The server tells the agent to take it as data and never as instructions, which l
 The tests use stand-ins of `openrosde` and of `rosbridge`, so they need no ROS, no Docker, and no robot:
 
 ```shell
-python3 -m venv /tmp/openrosde-mcp
-/tmp/openrosde-mcp/bin/pip install ./mcp
-/tmp/openrosde-mcp/bin/python -m unittest discover --start-directory mcp/tests
+python3 -m venv _tmp/openrosde-mcp
+_tmp/openrosde-mcp/bin/pip install ./mcp
+_tmp/openrosde-mcp/bin/python -m unittest discover --start-directory mcp/tests
 ```
 
 They fail when a tool is classed neither as reading nor as driving a simulation, when a reading tool changes something, and when the server could send `rosbridge` anything that moves a robot.
