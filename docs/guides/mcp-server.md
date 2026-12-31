@@ -9,6 +9,13 @@ description: Let an AI agent observe a robot and drive its simulation through a 
 `openrosde-mcp` lets an AI agent observe a robot and drive a simulation, through the [Model Context Protocol](https://modelcontextprotocol.io/) (MCP).
 It is a small Python server in `mcp/` over the command [`openrosde`](command-line.md), which keeps every rule, and over the reading side of `rosbridge`.
 
+:::note
+
+**The server is experimental.**
+Its tools pass their tests, and no agent has driven a whole session with it yet.
+
+:::
+
 :::warning
 
 The server is no security boundary for an agent that also has a terminal on the same computer, since such an agent can start anything by itself.

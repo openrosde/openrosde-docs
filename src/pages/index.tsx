@@ -161,16 +161,28 @@ type Repository = {name: string; title: string; detail: string};
 const SILHOUETTE_PREFIX = /^openrosde-(platform|device)-/;
 
 const PLATFORMS: Repository[] = [
-  {name: 'openrosde-platform-cobotta', title: 'Denso COBOTTA', detail: 'ROS 1 Noetic'},
+  {
+    name: 'openrosde-platform-cobotta',
+    title: 'Denso COBOTTA',
+    detail: 'ROS 1 Noetic & ROS 2 Lyrical',
+  },
   {name: 'openrosde-platform-fetch', title: 'Fetch Robotics Fetch', detail: 'ROS 1 Noetic'},
-  {name: 'openrosde-platform-hsr', title: 'Toyota HSR (Human Support Robot)', detail: 'ROS 1 Noetic'},
+  {
+    name: 'openrosde-platform-hsr',
+    title: 'Toyota HSR (Human Support Robot)',
+    detail: 'ROS 1 Noetic & ROS 2 Lyrical',
+  },
   {name: 'openrosde-platform-kachaka', title: 'Preferred Robotics Kachaka', detail: 'ROS 2 Lyrical'},
   {
     name: 'openrosde-platform-reachy-mini',
     title: 'Pollen Robotics Reachy Mini',
     detail: 'ROS 2 Lyrical',
   },
-  {name: 'openrosde-platform-sciurus17', title: 'RT Sciurus17', detail: 'ROS 1 Noetic'},
+  {
+    name: 'openrosde-platform-sciurus17',
+    title: 'RT Sciurus17',
+    detail: 'ROS 1 Noetic & ROS 2 Lyrical',
+  },
   {
     name: 'openrosde-platform-turtlebot3',
     title: 'Robotis TurtleBot3 (Waffle Pi)',
@@ -509,8 +521,8 @@ function Platforms(): ReactNode {
           <p>
             The core holds no platform. Each canonical platform and each public device lives in a
             repository of its own, which OpenRoSDE finds by name once it is cloned into{' '}
-            <code>extensions/</code>, and a private robot works the same way. On ROS 2, every robot has
-            moved in simulation only so far, and never as a real robot.
+            <code>extensions/</code>, and a private robot works the same way. ROS 2 is experimental: every
+            robot has moved in simulation only so far, and never as a real robot.
           </p>
         </div>
         <Heading as="h3" className={styles.groupTitle}>
